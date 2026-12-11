@@ -1,5 +1,7 @@
 # LN₂ Cryogenic Parts Inventory
 
+Website Link: https://jbordino1.github.io/Cryogenic-Parts-Catalog/
+
 A searchable public inventory of electronic components with manufacturer datasheets, in-house and external cryogenic evidence, LN₂ functional status, and characterization status. The site is a static HTML/CSS/JavaScript application; the inventory lives in `dist/parts.json`, and linked reports and models are kept under `dist/`.
 
 ## Use the site
@@ -20,5 +22,3 @@ The inventory distinguishes reported function from characterization. A status re
 ## GitHub Pages deployment
 
 The workflow in `.github/workflows/pages.yml` publishes the `dist/` directory to GitHub Pages after each push to `main` and can also be started manually. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
-
-The existing ChatGPT-hosted inventory remains a separate deployment; GitHub Pages will have its own URL.
