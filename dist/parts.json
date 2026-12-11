@@ -725,5 +725,160 @@
         "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf"
       }
     ]
+  },
+  {
+    "id": 36,
+    "part": "Cyclone V FPGA: 5CEBA4F17I7",
+    "type": "FPGA",
+    "maker": "Altera (Intel)",
+    "projects": "Cryogenic FPGA characterization (external thesis)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional to about 30 K; fails below about 30 K",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as 5CEBA4F17I7 (Cyclone V E). It reports operation at cryogenic temperatures and failure below approximately 30 K. The Cyclone V PLL no longer divided the clock properly at 30 K; do not interpret this result as operation to 4 K. The FPGA was cold, while its board regulators were supplied from room-temperature SMUs.",
+    "datasheet": "https://www.altera.com/products/fpga/cyclone-v/e/5cea4-f17/5CEBA4F17I7",
+    "datasheets": [
+      {
+        "label": "Altera Cyclone V E 5CEBA4F17I7 product information",
+        "url": "https://www.altera.com/products/fpga/cyclone-v/e/5cea4-f17/5CEBA4F17I7"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Cyclone V results"
+    ]
+  },
+  {
+    "id": 37,
+    "part": "Artix-7 FPGA: XC7A100T",
+    "type": "FPGA",
+    "maker": "Xilinx (AMD)",
+    "projects": "Cryogenic FPGA characterization (external thesis)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional down to 4 K (external test)",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as Xilinx Artix-7 XC7A100T and reports it fully functional down to 4 K. Its dedicated test PCB was cooled; board-regulator voltages were supplied from room-temperature SMUs. This is characterization of the tested board/design, not a manufacturer temperature rating.",
+    "datasheet": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-7.html",
+    "datasheets": [
+      {
+        "label": "AMD Artix-7 FPGA family product information",
+        "url": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-7.html"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Artix-7 results"
+    ]
+  },
+  {
+    "id": 38,
+    "part": "TLV271",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Discrete cryogenic LDO (external thesis)",
+    "room": "Functional in tested LDO configuration",
+    "ln2": "Functional in tested LDO configuration down to 4 K",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The TLV271 was evaluated as the error amplifier in a discrete MOSFET LDO from 300 K to 4 K; the thesis reports regulated 1 V output at both endpoints. Table 3.2 gives VOUT = 1.0095 V at 300 K and 1.0106 V at 4 K for the TLV271 configuration. This is in-circuit evidence, not a standalone op-amp qualification.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv271.pdf",
+    "datasheets": [
+      {
+        "label": "TI TLV27x family datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/tlv271.pdf"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — TLV271 LDO results"
+    ]
+  },
+  {
+    "id": 39,
+    "part": "TSM2314",
+    "type": "N-channel power MOSFET",
+    "maker": "Taiwan Semiconductor",
+    "projects": "Discrete cryogenic LDO and MOSFET characterization (external thesis)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional in tested LDO configuration down to 4 K",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis tests the TSM2314 MOSFET at 300 K and 4 K and uses it as the pass device in the discrete LDO. It notes increased MOSFET threshold voltage at cryogenic temperatures and a source-drain turn-on threshold that must be accounted for in LDO dropout. The 4 K LDO test is configuration-specific.",
+    "datasheet": "https://www.mouser.com/datasheet/2/395/TSM2314_D12-249026.pdf",
+    "datasheets": [
+      {
+        "label": "Taiwan Semiconductor TSM2314 datasheet",
+        "url": "https://www.mouser.com/datasheet/2/395/TSM2314_D12-249026.pdf"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — TSM2314 results"
+    ]
+  },
+  {
+    "id": 40,
+    "part": "Discrete cryogenic LDO: TLV271 + TSM2314",
+    "type": "Low-dropout regulator (discrete)",
+    "maker": "Custom design (Homulle, 2019 thesis)",
+    "projects": "Cryogenic FPGA voltage regulation (external thesis)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional down to 4 K (external test)",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The tested circuit uses a TLV271 op amp and TSM2314 N-channel MOSFET pass device. The thesis reports 1.0095 V output at 300 K and 1.0106 V at 4 K with VIN = 1.5 V, VREF = 0.6 V, VDD = 3.3 V, and a 100 Ω load; nominal VOUT is 1.0 V. The LDO and its cold-side components were tested on a cryogenic PCB, with the reference provided from room temperature. These results apply to the published prototype and setup.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tlv271.pdf",
+    "datasheets": [
+      {
+        "label": "TI TLV27x family datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/tlv271.pdf"
+      },
+      {
+        "label": "Taiwan Semiconductor TSM2314 datasheet",
+        "url": "https://www.mouser.com/datasheet/2/395/TSM2314_D12-249026.pdf"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — discrete LDO results"
+    ]
+  },
+  {
+    "id": 41,
+    "part": "TPS7A7002",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Texas Instruments",
+    "projects": "Commercial regulator cryogenic characterization (external thesis)",
+    "room": "Functional; externally characterized",
+    "ln2": "Shuts off at approximately 90 K; not functional at LN2",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis reports stable output voltage down to approximately 90 K, where the regulator completely turns off. Therefore it does not remain operational at liquid-nitrogen temperature (~77 K). The study reports about 60 mW power consumption for this regulator.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tps7a7002.pdf",
+    "datasheets": [
+      {
+        "label": "TI TPS7A7002 datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/tps7a7002.pdf"
+      }
+    ],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — TPS7A7002 cryogenic result"
+    ]
   }
 ]
