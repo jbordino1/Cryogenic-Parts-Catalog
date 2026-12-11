@@ -1,0 +1,729 @@
+[
+  {
+    "id": 1,
+    "part": "ADA4530-1ARZ-R7",
+    "type": "Electrometer operational amplifier",
+    "maker": "Analog Devices",
+    "projects": "SPM (IO-2028)",
+    "room": "Functional and characterized",
+    "ln2": "Functional and characterized",
+    "functional": true,
+    "characterized": "full",
+    "notes": "High-gain transimpedance: 100.51 MΩ room / 105.27 MΩ at 77 K; low-gain: 99.81 kΩ / 100.29 kΩ. Verified high-gain linear range ±10 nA room and ±30 nA at 77 K. Apparent noise corner ~404 Hz room / ~401 Hz LN₂.",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4530-1.pdf",
+    "reports": [
+      "IO-2028 SPM Preamplifier Report.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4530-1.pdf"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "part": "9913-05-20",
+    "type": "Reed relay",
+    "maker": "Coto Technology",
+    "projects": "SPM (IO-2028)",
+    "room": "Functional and characterized",
+    "ln2": "Functional and characterized",
+    "functional": true,
+    "characterized": "full",
+    "notes": "Control changed from 5 V at room to about 0.75 V at LN₂. Coil current was 26 mA room and 30 mA LN₂; coil resistance decreased at cryogenic temperature.",
+    "datasheet": "",
+    "reports": [
+      "IO-2028 SPM Preamplifier Report.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Coto 9913 series datasheet",
+        "url": "https://cototechnology.com/library/datasheet/cotoclassic-9913-series-datasheet.pdf"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "part": "1N4148W-TP; MMSZ5231B-7-F",
+    "type": "Signal diode; Zener diode",
+    "maker": "MCC (1N4148W-TP); Diodes Incorporated (MMSZ5231B-7-F)",
+    "projects": "SPM (IO-2028)",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Both diode parts are reported functional at room temperature and LN₂; no detailed cryogenic parameter sweep is cited in the catalog.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "MCC 1N4148W datasheet",
+        "url": "https://www.mouser.com/datasheet/3/225/1/1N4148W%28SOD-123%29.pdf"
+      },
+      {
+        "label": "Diodes Inc. MMSZ5231B datasheet",
+        "url": "https://www.diodes.com/datasheet/download/MMSZ5231B.pdf"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "part": "PETG, gyroid 30% infill",
+    "type": "3D-printing material / mechanical component",
+    "maker": "Material brand not specified",
+    "projects": "General mechanical use",
+    "room": "In use",
+    "ln2": "Repeatedly survived LN₂; some mechanical load",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Catalog reports repeated LN₂ survival and ability to withstand some mechanical load. Material grade, print settings beyond gyroid/30% infill, and load limits are not specified.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": []
+  },
+  {
+    "id": 5,
+    "part": "System ADC ASIC internal bandgap reference",
+    "type": "Custom ASIC / voltage reference",
+    "maker": "Internal ASIC; no manufacturer datasheet supplied",
+    "projects": "Potential LN₂ LDO reference",
+    "room": "Functional and characterized",
+    "ln2": "Functional and characterized",
+    "functional": true,
+    "characterized": "full",
+    "notes": "Output-referred noise RMS: 96.24 µV room / 168.39 µV LN₂. At 2.00 V input, output measured 1.1950 V room / 1.1614 V LN₂. Report cautions that intrinsic ASIC-only noise was not isolated.",
+    "datasheet": "",
+    "reports": [
+      "Bandgap_Reference_Characterization_1f_Corners.pdf"
+    ],
+    "datasheets": []
+  },
+  {
+    "id": 6,
+    "part": "AFBR-POC206L",
+    "type": "Optical power converter",
+    "maker": "Broadcom",
+    "projects": "POF",
+    "room": "Functional and characterized",
+    "ln2": "Functional and characterized",
+    "functional": true,
+    "characterized": "full",
+    "notes": "Load characterization with OPM heatsink: peak measured power 549.0 mW room at 24K setting and 397.7 mW cryogenic at 24K setting. Cryogenic output resistance about 23.1 Ω before collapse.",
+    "datasheet": "",
+    "reports": [
+      "POF OPC Load Characterization.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Broadcom optical power components datasheet",
+        "url": "https://docs.broadcom.com/doc/AV00-0269EN"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "part": "AD8605 / AD8606 / AD8608 family (including AD8608ARZ-REEL)",
+    "type": "Precision CMOS operational amplifier",
+    "maker": "Analog Devices",
+    "projects": "POF; Magnet",
+    "room": "Functional",
+    "ln2": "Functional; partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "The AD8605, AD8606, and AD8608 family is listed as functional at room temperature and LN₂. Partial in-house characterization includes input-offset drift versus temperature, as discussed in the Magnet ADC and op-amp report; the data do not constitute a full parameter qualification of every family variant.",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8605_8606_8608.pdf",
+    "reports": [
+      "Magnet ADC & OP amp.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8605_8606_8608.pdf"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "part": "SN74AC14DR",
+    "type": "Hex Schmitt-trigger inverter",
+    "maker": "Texas Instruments",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74ac14.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74ac14.pdf"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "part": "SN74AC04DR",
+    "type": "Hex inverter",
+    "maker": "Texas Instruments",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74ac04.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74ac04.pdf"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "part": "SN74HC00DR",
+    "type": "Quad 2-input NAND gate",
+    "maker": "Texas Instruments",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "part": "MAX978EEE+T",
+    "type": "Comparator",
+    "maker": "Analog Devices / Maxim Integrated",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Analog Devices MAX978 datasheet",
+        "url": "https://www.analog.com/en/products/max978.html"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "part": "SN74LVC2G04DBVR",
+    "type": "Dual inverter",
+    "maker": "Texas Instruments",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "part": "EPC2038",
+    "type": "GaN FET",
+    "maker": "Efficient Power Conversion (EPC)",
+    "projects": "POF; Magnet",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation; detailed LN₂ electrical characterization is not listed.",
+    "datasheet": "https://epc-co.com/epc/portals/0/epc/documents/datasheets/EPC2038_datasheet.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://epc-co.com/epc/portals/0/epc/documents/datasheets/EPC2038_datasheet.pdf"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "part": "BAT547F",
+    "type": "Small-signal diode",
+    "maker": "Diodes Incorporated",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional; forward voltage increased by about 50%",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Catalog reports functional operation and an approximately 50% increase in forward voltage at LN₂ versus room temperature.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Diodes Inc. BAT54 datasheet / product page",
+        "url": "https://www.diodes.com/part/view/BAT54"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "part": "ATtiny family: ATtiny13A, ATtiny3216, ATtiny3217",
+    "type": "ATtiny microcontrollers (8-bit AVR)",
+    "maker": "Microchip Technology (formerly Atmel)",
+    "projects": "LN₂ characterization",
+    "room": "Functional; partially characterized",
+    "ln2": "Functional; partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "The supplied family report covers ATtiny13A, ATtiny3216, and ATtiny3217. All three are reported to cold-start and execute stored test firmware at LN₂ with measurable clock and GPIO outputs. ATtiny13A is reported programmable, erasable, and reprogrammable while cold; ATtiny3216/3217 require removal from LN₂ for UPDI programming or erase. Room and LN₂ clock/GPIO measurements are reported. The power figures lack a documented supply/current measurement method, and the ATtiny13A clock trend needs another controlled measurement. This is partial characterization, not full datasheet-level qualification.",
+    "datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny13A-Data-Sheet-DS40002307A.pdf",
+    "paper": "https://www.researchgate.net/publication/282648832_Behaviour_of_ATtiny_microprocessors_at_low_temperatures",
+    "reports": [
+      "ATtiny_Family_LN2_Characterization.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "ATtiny13A manufacturer datasheet",
+        "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny13A-Data-Sheet-DS40002307A.pdf"
+      },
+      {
+        "label": "ATtiny3216/3217 manufacturer datasheet",
+        "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny3216-17-DataSheet-DS40002205A.pdf"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "part": "LT3042xMSE",
+    "type": "Low-noise LDO",
+    "maker": "Analog Devices",
+    "projects": "CPELD; ESR Bias Tee (Percy)",
+    "room": "Functional",
+    "ln2": "Failed at LN₂ in documented setup",
+    "functional": false,
+    "characterized": "partial",
+    "notes": "Catalog reports room-temperature operation and failure at LN₂. Failure conditions and failure analysis should be attached before treating this as a general device limitation.",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3042.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3042.pdf"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "part": "AD7274BRMZ-REEL",
+    "type": "12-bit ADC",
+    "maker": "Analog Devices",
+    "projects": "Magnet",
+    "room": "Functional",
+    "ln2": "Functional; partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Catalog reports slope/gain drift over temperature. Magnet report records channel noise, settling, and offset-dominated drift; room and LN₂ noise values are documented.",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7274.pdf",
+    "reports": [
+      "Magnet ADC & OP amp.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7274.pdf"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "part": "TPS74201RGWR",
+    "type": "Low-dropout regulator",
+    "maker": "Texas Instruments",
+    "projects": "Magnet; DUNE cold-electronics literature",
+    "room": "Functional; partially characterized",
+    "ln2": "Functional; partially characterized (DUNE/LAr evidence and prior LN₂ tests)",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "The existing in-house inventory reports room operation and LN₂ operation with the correct input/bias schematic; a prior board setup failed when those conditions were incorrect. The linked DUNE Cold Electronics Review Report describes TPS74201 regulators in ProtoDUNE-SP/SBND cold-electronics boards as performing well at liquid-argon temperature. This is system-level supporting evidence, not full parameter characterization of this specific RGWR sample.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tps74201.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/tps74201.pdf"
+      }
+    ],
+    "paper": "https://sbn-nd.fnal.gov/project/Management/ColdElectronicsReviewReport_Oct2016.pdf",
+    "paperLabel": "DUNE cold-electronics review report (2016)"
+  },
+  {
+    "id": 20,
+    "part": "FIN1028MX",
+    "type": "Differential receiver / interface IC",
+    "maker": "onsemi (formerly Fairchild)",
+    "projects": "Magnet",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "onsemi FIN1028 datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/fin1028-d.pdf"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "part": "SN74AC86DR",
+    "type": "Quad XOR gate",
+    "maker": "Texas Instruments",
+    "projects": "Magnet",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74ac86.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74ac86.pdf"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "part": "SN74AC174PWRQ1",
+    "type": "Hex D-type flip-flop, automotive grade",
+    "maker": "Texas Instruments",
+    "projects": "Magnet",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/sn74ac174-q1.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74ac174-q1.pdf"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "part": "FIN1027AMX",
+    "type": "Differential receiver / interface IC",
+    "maker": "onsemi (formerly Fairchild)",
+    "projects": "Magnet",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "onsemi FIN1027A datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/fin1027a-d.pdf"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "part": "XGL6060-123 and Coilcraft inductor series",
+    "type": "Power inductor, nominal 12 µH",
+    "maker": "Coilcraft",
+    "projects": "POF",
+    "room": "Functional",
+    "ln2": "Functional",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Catalog reports functional operation at room temperature and LN₂. Verify exact series suffix and part-specific datasheet before design reuse.",
+    "datasheet": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/automotive-grade-power-inductors/xgl/xgl6060/",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Coilcraft XGL6060-123 datasheet",
+        "url": "https://www.coilcraft.com/en-us/files/datasheet/xgl6060/"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "part": "Metal-film resistors; NP0/C0G and X7R capacitors",
+    "type": "Passive components / material families",
+    "maker": "Multiple; exact manufacturer and values not specified",
+    "projects": "General",
+    "room": "General use",
+    "ln2": "X7R capacitance reportedly derates by about 50%; per-part functional status not established",
+    "functional": false,
+    "characterized": "partial",
+    "notes": "Catalog notes approximate 50% X7R capacitance derating. This is not a substitute for the selected capacitor's manufacturer curve or a cryogenic test. Metal-film/NP0/C0G part-specific evidence is not provided.",
+    "datasheet": "",
+    "reports": [],
+    "datasheets": []
+  },
+  {
+    "id": 26,
+    "part": "ISO7731DBQR",
+    "type": "Triple-channel digital isolator (2 forward / 1 reverse)",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic parts inventory",
+    "room": "Functional at room temperature",
+    "ln2": "Works at LN₂; functional",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "none",
+    "notes": "Functional at room temperature and LN₂. Detailed parameter characterization and test conditions are not yet attached.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/iso7731.pdf",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/iso7731.pdf"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "part": "ACSL-6310 Triple-Ch, Bi-Dir (2/1)",
+    "type": "Triple-channel bidirectional digital optocoupler",
+    "maker": "Broadcom",
+    "projects": "Cryogenic parts inventory",
+    "room": "Functional at room temperature",
+    "ln2": "Failed at LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "none",
+    "notes": "Functional at room temperature; fails at LN₂. Detailed test conditions, failure symptoms, and failure analysis are not yet attached.",
+    "datasheet": "https://www.broadcom.com/products/optocouplers/industrial-plastic/digital-optocouplers/multi-channel-bi-directional/acsl-6310-00te",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet / product page",
+        "url": "https://www.broadcom.com/products/optocouplers/industrial-plastic/digital-optocouplers/multi-channel-bi-directional/acsl-6310-00te"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "part": "RV1S9060A",
+    "type": "Photocoupler / digital isolator",
+    "maker": "Renesas Electronics",
+    "projects": "Cryogenic parts inventory",
+    "room": "Functional at room temperature",
+    "ln2": "Failed at LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "none",
+    "notes": "Functional at room temperature; fails at LN₂. Detailed test conditions, failure symptoms, and failure analysis are not yet attached.",
+    "datasheet": "https://www.renesas.com/en/document/dst/rv1s9060a-data-sheet-0",
+    "reports": [],
+    "datasheets": [
+      {
+        "label": "Manufacturer datasheet",
+        "url": "https://www.renesas.com/en/document/dst/rv1s9060a-data-sheet-0"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "part": "BZX84-C2V7,215",
+    "type": "Zener diode",
+    "maker": "Nexperia",
+    "projects": "LN₂ characterization",
+    "room": "Functional and partially characterized",
+    "ln2": "Functional and partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Updated 20 November 2026 report documents room and LN₂ shunt voltage, inferred bias current, noise, DC line rejection, apparent 1/f crossover, and direct reverse I–V/local resistance. A seven-point LN₂ drift log is included; room drift and some other operating conditions are not covered. The measured-sample LTspice model is available separately and does not model leakage, capacitance, noise, AC PSRR, or self-heating.",
+    "datasheet": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+    "reports": [
+      "BZX84-C2V7_Characterization_Room_LN2.pdf"
+    ],
+    "models": [
+      {
+        "label": "Download measured LTspice SPICE model",
+        "url": "models/BZX84-C2V7_Measured.lib"
+      }
+    ],
+    "datasheets": [
+      {
+        "label": "Nexperia BZX84 series manufacturer datasheet",
+        "url": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "part": "BZX84-C5V1,215",
+    "type": "Zener diode",
+    "maker": "Nexperia",
+    "projects": "LN₂ characterization",
+    "room": "Functional and partially characterized",
+    "ln2": "Functional and partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Functional at room temperature and LN₂. The supplied report documents reverse breakdown voltage, differential resistance, shunt voltage, output noise and PSD, apparent 1/f crossover, DC line rejection, and a 120-minute LN₂ drift log. Characterization is partial rather than a full datasheet-level qualification; the report does not include a room-temperature drift log or a 5.1 V battery waveform.",
+    "datasheet": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+    "reports": [
+      "BZX84-C5V1_Characterization_Room_LN2.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "Nexperia BZX84 series manufacturer datasheet",
+        "url": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "part": "ATmega family: ATmega328PB, ATmega4809",
+    "type": "8-bit AVR microcontrollers",
+    "maker": "Microchip Technology",
+    "projects": "LN₂ characterization",
+    "room": "Functional and partially characterized",
+    "ln2": "Functional and partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "The supplied report documents room and LN₂ clock/GPIO measurements for both samples. Both produced clock and GPIO activity in LN₂ after their respective startup conditions. The ATmega328PB could not cold power-up or be programmed in LN₂; it operated after room-temperature startup and cooling. The ATmega4809 cold-started and ran from room-programmed Flash, but could not be programmed while cold. Reported power values lack a documented supply/current method and should not be treated as controlled MCU-only measurements.",
+    "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/40001906C.pdf",
+    "reports": [
+      "ATmega_Family_Room_LN2_Characterization.pdf"
+    ],
+    "datasheets": [
+      {
+        "label": "ATmega328PB manufacturer datasheet",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/40001906C.pdf"
+      },
+      {
+        "label": "ATmega4808/4809 manufacturer datasheet",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega4808-09-DataSheet-DS40002173C.pdf"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "part": "MCP6V94 zero-drift op amp",
+    "type": "Zero-drift operational amplifier",
+    "maker": "Microchip Technology",
+    "projects": "Op-amp characterization",
+    "room": "Functional; partially characterized",
+    "ln2": "Functional; partially characterized (input-offset and unity-gain tests)",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "The linked room/LN₂ report includes input-offset measurements and a unity-gain follower test in LN₂. Attribution note: the PDF title and narrative identify the tested device as MCP6V91, while high-gain logs are labeled “MCP6V94 #1 A.” Confirm the sample identity before treating all results as MCP6V94-specific. The report covers a single specimen and is not a full datasheet-level qualification.",
+    "datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20005434B.pdf",
+    "reports": [
+      "MCP6V91_AD8605_LN2_Characterization.pdf"
+    ],
+    "reportLabels": [
+      "Input-offset and LN₂ unity-gain characterization report"
+    ],
+    "datasheets": [
+      {
+        "label": "MCP6V91/MCP6V91U/MCP6V92/MCP6V94 manufacturer datasheet",
+        "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20005434B.pdf"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "part": "EP4CGX22BF14I7 (Cyclone IV GX FPGA)",
+    "type": "FPGA",
+    "maker": "Intel (Altera Cyclone IV GX)",
+    "projects": "Cyclone IV GX cryogenic characterization",
+    "room": "Functional; partially characterized",
+    "ln2": "Functional; partially characterized",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "Initial board-level tests show periodic differential-clock, hardware-PLL, and fabric ring-oscillator outputs at room temperature and in an LN₂ bath (nominally 77 K). Measured reference: 100.04 MHz room / 100.80 MHz LN₂; PLL: 50.02 / 50.40 MHz; fabric ring oscillator: 90.60 / 103.00 MHz (+13.7%). Full-logic two-rail power was 286 mW room / 249 mW LN₂. Room-temperature onboard Flash boot succeeded and was verified; LN₂ Flash boot was unsuccessful. Cold JTAG identified the FPGA, but cold programming was unsuccessful. The tested design used a seven-stage ring oscillator; this is design-specific, not a general EP4CGX22 property. Junction temperature was not measured; lock acquisition, phase accuracy, jitter, and cause of cold configuration/programming failures remain uncharacterized.",
+    "datasheet": "https://cdrdv2-public.intel.com/654630/cyiv-51001.pdf",
+    "reports": [
+      "Cyclone_IV_GX_Room_LN2_Characterization.pdf"
+    ],
+    "reportLabels": [
+      "Initial room/LN₂ functional and partial characterization report"
+    ],
+    "datasheets": [
+      {
+        "label": "Intel Cyclone IV FPGA device family datasheet",
+        "url": "https://cdrdv2-public.intel.com/654630/cyiv-51001.pdf"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "part": "ADuM4221-1A",
+    "type": "Isolated half-bridge gate driver",
+    "maker": "Analog Devices",
+    "projects": "External cryogenic gate-driver characterization",
+    "room": "Room-temperature baseline characterized in external literature",
+    "ln2": "LN₂ function and characterization reported in external literature; see variant and UVLO caveats",
+    "functional": true,
+    "characterized": "partial",
+    "notes": "External cryogenic evidence: the 2025 MDPI study tests the ADuM4221-2 variant (not the exact -1A suffix) from room temperature to cryogenic temperatures. It reports regular output pulses above UVLO and CMTI operation within specification, while also reporting improper output behavior near the UVLO threshold at very low temperature. Treat this as family-level evidence, not a direct qualification of the ADuM4221-1A. The 2024 isolated-gate-driver paper is a bespoke magnetic-isolation design; its discussion cites prior ADuM4221 testing at 77 K with output voltage decreasing from 7.5 V to 6 V. The repeated ResearchGate link supplied for that paper is included once. No in-house test data is listed.",
+    "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4221_adum4221-1.pdf",
+    "datasheets": [
+      {
+        "label": "Analog Devices ADuM4221 / ADuM4221-1 datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adum4221_adum4221-1.pdf"
+      }
+    ],
+    "papers": [
+      {
+        "label": "MDPI: Detailed Characterization of Isolated Single and Half-Bridge Gate Drivers",
+        "url": "https://www.mdpi.com/2079-9292/14/7/1297"
+      },
+      {
+        "label": "ResearchGate: Design and Testing of Isolated Gate Driver for Cryogenic Environments",
+        "url": "https://www.researchgate.net/publication/377622258_Design_and_Testing_of_Isolated_Gate_Driver_for_Cryogenic_Environments"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "part": "PCA9306DCTR",
+    "type": "I²C bidirectional voltage-level translator",
+    "maker": "Texas Instruments",
+    "projects": "LN₂ I²C interface (3.3 V ↔ 1.2 V)",
+    "room": "Functional (reported); characterization data not listed",
+    "ln2": "Functional (reported); characterization data not listed",
+    "functional": true,
+    "characterized": "none",
+    "notes": "Reported functional at room temperature and LN₂ in the 3.3 V ↔ 1.2 V I²C setup with pull-ups. No test report or measured performance data is linked, so the listing records functional status without claiming characterization. TI specifies an operating ambient range of −40°C to +85°C; LN₂ operation is experimental and outside the manufacturer-rated range.",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+    "datasheets": [
+      {
+        "label": "Texas Instruments PCA9306 datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf"
+      }
+    ]
+  }
+]

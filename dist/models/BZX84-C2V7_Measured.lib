@@ -1,0 +1,38 @@
+* BZX84-C2V7,215 measured-sample subcircuit for LTspice.
+* Ports: K cathode, A anode. Positive reverse current flows K to A.
+* LN2=0: room-temperature 470-ohm shunt sweep, I=(VIN-VZ)/470.
+*         Inferred range: 3.74 to 5.59 mA, VZ=2.540 to 2.674 V.
+* LN2=1: direct 77 K Keithley reverse-current sweep, 1 to 6 mA.
+* Modes select data sets independently of .TEMP.
+* Linear interpolation within each measured range. Below the first point,
+* extend the first segment to zero and clamp current there. Above the last
+* point extend the last slope. Out-of-range regions are approximations.
+* Forward branch is a numerical placeholder, 0.7 V knee and 5 ohm.
+* No measured leakage, capacitance, noise, AC PSRR, or self-heating modeled.
+*
+* Example (for an isolated shunt test or dummy load, not a 1.8 V ASIC rail):
+* V1 IN 0 5
+* RFEED IN VZ 470
+* XZ VZ 0 BZX84_C2V7_MEAS PARAMS: LN2={COLD}
+* .step param COLD list 0 1
+* .op
+* Expected V(VZ): 2.642 V room, approximately 3.059 V LN2.
+* Independent LN2 shunt test measured 3.051 V at the same supply.
+.subckt BZX84_C2V7_MEAS K A params: LN2=0
+.func Z27_ROOM(x) {table(x,
++ 2.2047619048,0.000000000000, 2.5400000000,0.003744680851, 2.5560000000,0.003923404255,
++ 2.5700000000,0.004106382979, 2.5840000000,0.004289361702, 2.6000000000,0.004468085106,
++ 2.6140000000,0.004651063830, 2.6280000000,0.004834042553, 2.6420000000,0.005017021277,
++ 2.6530000000,0.005206382979, 2.6630000000,0.005397872340, 2.6740000000,0.005587234043) + 0.017214700193*max(x-2.6740000000,0)}
+.func Z27_LN2(x) {table(x,
++ 2.2269773185,0.000000000000, 2.5321710110,0.001000076067, 2.6084723473,0.001250104629,
++ 2.6729311943,0.001500005950, 2.7285397053,0.001750043826, 2.7773859501,0.002000084147,
++ 2.8214335442,0.002249972662, 2.8613677025,0.002500027884, 2.8979263306,0.002750047715,
++ 2.9317271709,0.003000103403, 2.9631538391,0.003249974223, 2.9926192760,0.003499982646,
++ 3.0201942921,0.003750071162, 3.0462386608,0.003999925684, 3.0707898140,0.004249930382,
++ 3.0944774151,0.004499991890, 3.1168017387,0.004750007763, 3.1378600597,0.004999857396,
++ 3.1581056118,0.005249951966, 3.1776616573,0.005499946419, 3.1962475777,0.005749850068,
++ 3.2139563560,0.005999885965) + 0.014119319329*max(x-3.2139563560,0)}
+BZ K A I=if(LN2>0.5,Z27_LN2(V(K,A)),Z27_ROOM(V(K,A)))
++ - max((-V(K,A)-0.7)/5,0)
+.ends BZX84_C2V7_MEAS
