@@ -131,16 +131,30 @@
     "ln2": "Functional; partially characterized",
     "functional": true,
     "characterized": "partial",
-    "notes": "The AD8605, AD8606, and AD8608 family is listed as functional at room temperature and LN₂. Partial in-house characterization includes input-offset drift versus temperature, as discussed in the Magnet ADC and op-amp report; the data do not constitute a full parameter qualification of every family variant.",
+    "notes": "The AD8605, AD8606, and AD8608 family is listed as functional at room temperature and LN₂. Partial in-house characterization includes input-offset drift versus temperature, as discussed in the Magnet ADC and op-amp report; the data do not constitute a full parameter qualification of every family variant. Independent external evidence for AD8605 only (not other family members): Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0098 → 1.0086 V, PDD 3.33 → 4.46 mW, load regulation 0.08 → 1.59 mV/A; noise at 1 kHz 38 → 191, 10 kHz 35 → 135 nV/Hz (units as printed); PSRR at 1 kHz 59.5 → 75.1 dB, 100 kHz 47 → 51.5 dB. In-circuit operation only, not standalone op-amp qualification.",
     "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8605_8606_8608.pdf",
     "reports": [
-      "Magnet ADC & OP amp.pdf"
+      "Magnet ADC & OP amp.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "datasheets": [
       {
         "label": "Manufacturer datasheet",
         "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8605_8606_8608.pdf"
       }
+    ],
+    "reportLabels": [
+      "Magnet ADC & OP amp.pdf",
+      "Homulle (2019) thesis — Table 3.2 — AD8605 discrete LDO"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — AD8605 discrete LDO",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ],
+    "externalReports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ]
   },
   {
@@ -484,11 +498,12 @@
     "ln2": "Mixed by technology: film/wirewound resistors and C0G/NP0 are promising; high-k ceramics and wet electrolytics can lose most capacitance.",
     "functional": false,
     "characterized": "partial",
-    "notes": "Song et al. (2018) summarizes measured resistance changes at 1 kHz from 25°C to −190°C (~83 K): metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%; carbon composition +11.6 to +28%; ceramic composition +15.8 to +17.6%. The 83 K endpoints are near, not exactly, LN₂. C0G/NP0 capacitance is stable at LN₂; polystyrene, polyester, polycarbonate and selected solid tantalum are promising. X7R/X5R and wet electrolytic types can show severe capacitance loss; the earlier catalog approximate 50% X7R derating is not a universal value. Confirm exact part, frequency, bias and thermal cycling before design reuse. The linked three-page literature summary includes the complete resistor measurements, approximate capacitor plot readings, tantalum frequency behavior, and reliability considerations.",
+    "notes": "Song et al. (2018) summarizes measured resistance changes at 1 kHz from 25°C to −190°C (~83 K): metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%; carbon composition +11.6 to +28%; ceramic composition +15.8 to +17.6%. The 83 K endpoints are near, not exactly, LN₂. C0G/NP0 capacitance is stable at LN₂; polystyrene, polyester, polycarbonate and selected solid tantalum are promising. X7R/X5R and wet electrolytic types can show severe capacitance loss; the earlier catalog approximate 50% X7R derating is not a universal value. Confirm exact part, frequency, bias and thermal cycling before design reuse. The linked five-page literature summary includes the complete resistor measurements, approximate capacitor plot readings, tantalum frequency behavior, and reliability considerations. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "datasheet": "",
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "datasheets": [],
     "functionalStatus": "mixed",
@@ -501,12 +516,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": true,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -756,7 +776,7 @@
     "ln2": "Functional to about 30 K; fails below about 30 K",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as 5CEBA4F17I7 (Cyclone V E). It reports operation at cryogenic temperatures and failure below approximately 30 K. The Cyclone V PLL no longer divided the clock properly at 30 K; do not interpret this result as operation to 4 K. The FPGA was cold, while its board regulators were supplied from room-temperature SMUs.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as 5CEBA4F17I7 (Cyclone V E). It reports operation at cryogenic temperatures and failure below approximately 30 K. The Cyclone V PLL no longer divided the clock properly at 30 K; do not interpret this result as operation to 4 K. The FPGA was cold, while its board regulators were supplied from room-temperature SMUs. Table 5.2, 300 K → 30 K: buffer delay 239.5 → 210.3 ps, inverter 232.7 → 201.8 ps, carry 8.4 → 7.5 ps. Buffer ring oscillator 2.69 → 3.07 MHz, jitter 125 → 171 ps; inverter ring 2.77 → 3.22 MHz, jitter 119 → 162 ps.",
     "datasheet": "https://www.altera.com/products/fpga/cyclone-v/e/5cea4-f17/5CEBA4F17I7",
     "datasheets": [
       {
@@ -771,7 +791,13 @@
       "Homulle (2019) thesis — Cyclone V results"
     ],
     "externalEvidenceOnly": true,
-    "catalogSource": false
+    "catalogSource": false,
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 5.2 — FPGA timing",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
   },
   {
     "id": 37,
@@ -783,7 +809,7 @@
     "ln2": "Functional down to 4 K (external test)",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as Xilinx Artix-7 XC7A100T and reports it fully functional down to 4 K. Its dedicated test PCB was cooled; board-regulator voltages were supplied from room-temperature SMUs. This is characterization of the tested board/design, not a manufacturer temperature rating. Song et al. (2018) independently summarizes studies reporting a core supply range narrowing from 0.85–1.10 V at room temperature to 0.92–1.02 V at 4 K; another study reported PLL and LVDS limitations. An Artix-7 digital ADC implementation lost roughly 1 ENOB at 15 K. Different boards and test methods explain why results cannot be treated as universal.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as Xilinx Artix-7 XC7A100T and reports it fully functional down to 4 K. Its dedicated test PCB was cooled; board-regulator voltages were supplied from room-temperature SMUs. This is characterization of the tested board/design, not a manufacturer temperature rating. Song et al. (2018) independently summarizes studies reporting a core supply range narrowing from 0.85–1.10 V at room temperature to 0.92–1.02 V at 4 K; another study reported PLL and LVDS limitations. An Artix-7 digital ADC implementation lost roughly 1 ENOB at 15 K. Different boards and test methods explain why results cannot be treated as universal. Tables 5.2–5.3, 300 K → 4 K: buffer 238.7 → 234.7 ps, inverter 244.4 → 243 ps, carry 20 → 19.5 ps; LUT jitter 151 → 270 ps, carry jitter 18.6 → 21.5 ps, MMCM jitter 13.6 → 6.5 ps, PLL jitter 13.7 → 6.4 ps; 100 × 8 kB BRAM tests and 400 DSP calculations showed no corruption; IDELAY delay rose <30%, jitter <50%. These are the thesis test conditions.",
     "datasheet": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-7.html",
     "datasheets": [
       {
@@ -810,6 +836,10 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Tables 5.2–5.3 — FPGA timing",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false
@@ -824,7 +854,7 @@
     "ln2": "Functional in tested LDO configuration down to 4 K",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The TLV271 was evaluated as the error amplifier in a discrete MOSFET LDO from 300 K to 4 K; the thesis reports regulated 1 V output at both endpoints. Table 3.2 gives VOUT = 1.0095 V at 300 K and 1.0106 V at 4 K for the TLV271 configuration. This is in-circuit evidence, not a standalone op-amp qualification.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The TLV271 was evaluated as the error amplifier in a discrete MOSFET LDO from 300 K to 4 K; the thesis reports regulated 1 V output at both endpoints. Table 3.2 gives VOUT = 1.0095 V at 300 K and 1.0106 V at 4 K for the TLV271 configuration. This is in-circuit evidence, not a standalone op-amp qualification. Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0095 → 1.0106 V, PDD 1.67 → 0.1 mW, load regulation 4.24 → 0.81 mV/A; noise at 1 kHz 80 → 688, 10 kHz 62 → 302 nV/Hz (units as printed); PSRR at 1 kHz 60.7 → 76.4 dB, 100 kHz 44.8 → 30.8 dB. In-circuit operation only, not standalone op-amp qualification. Thesis lists onsemi TLV271; the existing TI datasheet is a family reference, not proof of the tested vendor.",
     "datasheet": "https://www.ti.com/lit/ds/symlink/tlv271.pdf",
     "datasheets": [
       {
@@ -839,7 +869,13 @@
       "Homulle (2019) thesis — TLV271 LDO results"
     ],
     "externalEvidenceOnly": true,
-    "catalogSource": false
+    "catalogSource": false,
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — TLV271 discrete LDO",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
   },
   {
     "id": 39,
@@ -851,7 +887,7 @@
     "ln2": "Functional in tested LDO configuration down to 4 K",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis tests the TSM2314 MOSFET at 300 K and 4 K and uses it as the pass device in the discrete LDO. It notes increased MOSFET threshold voltage at cryogenic temperatures and a source-drain turn-on threshold that must be accounted for in LDO dropout. The 4 K LDO test is configuration-specific.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis tests the TSM2314 MOSFET at 300 K and 4 K and uses it as the pass device in the discrete LDO. It notes increased MOSFET threshold voltage at cryogenic temperatures and a source-drain turn-on threshold that must be accounted for in LDO dropout. The 4 K LDO test is configuration-specific. Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.7 → 1.2 V; drain-source turn-on threshold 0 → 0.7 V; RDS 1.6 → 0.2 Ω; subthreshold swing 109 → 35 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
     "datasheet": "https://www.mouser.com/datasheet/2/395/TSM2314_D12-249026.pdf",
     "datasheets": [
       {
@@ -866,7 +902,13 @@
       "Homulle (2019) thesis — TSM2314 results"
     ],
     "externalEvidenceOnly": true,
-    "catalogSource": false
+    "catalogSource": false,
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
   },
   {
     "id": 40,
@@ -878,7 +920,7 @@
     "ln2": "Functional down to 4 K (external test)",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The tested circuit uses a TLV271 op amp and TSM2314 N-channel MOSFET pass device. The thesis reports 1.0095 V output at 300 K and 1.0106 V at 4 K with VIN = 1.5 V, VREF = 0.6 V, VDD = 3.3 V, and a 100 Ω load; nominal VOUT is 1.0 V. The LDO and its cold-side components were tested on a cryogenic PCB, with the reference provided from room temperature. These results apply to the published prototype and setup.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The tested circuit uses a TLV271 op amp and TSM2314 N-channel MOSFET pass device. The thesis reports 1.0095 V output at 300 K and 1.0106 V at 4 K with VIN = 1.5 V, VREF = 0.6 V, VDD = 3.3 V, and a 100 Ω load; nominal VOUT is 1.0 V. The LDO and its cold-side components were tested on a cryogenic PCB, with the reference provided from room temperature. These results apply to the published prototype and setup. Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0095 → 1.0106 V, PDD 1.67 → 0.1 mW, load regulation 4.24 → 0.81 mV/A; noise at 1 kHz 80 → 688, 10 kHz 62 → 302 nV/Hz (units as printed); PSRR at 1 kHz 60.7 → 76.4 dB, 100 kHz 44.8 → 30.8 dB. In-circuit operation only, not standalone op-amp qualification. Thesis lists onsemi TLV271; the existing TI datasheet is a family reference, not proof of the tested vendor.",
     "datasheet": "https://www.ti.com/lit/ds/symlink/tlv271.pdf",
     "datasheets": [
       {
@@ -897,7 +939,13 @@
       "Homulle (2019) thesis — discrete LDO results"
     ],
     "externalEvidenceOnly": true,
-    "catalogSource": false
+    "catalogSource": false,
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — TLV271 discrete LDO",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
   },
   {
     "id": 41,
@@ -952,12 +1000,13 @@
     "functional": false,
     "functionalStatus": "unknown",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Reported changes at 1 kHz: metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%. Temperature-related resistance changes were reported as effectively frequency-independent over DC–100 kHz.",
+    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Reported changes at 1 kHz: metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%. Temperature-related resistance changes were reported as effectively frequency-independent over DC–100 kHz. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -967,12 +1016,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -986,12 +1040,13 @@
     "functional": false,
     "functionalStatus": "unknown",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Carbon composition +11.6 to +28% and ceramic composition +15.8 to +17.6% at −190°C (1 kHz). Metal oxide is also identified as a high-drift class (>10% possible); not individually tabulated.",
+    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Carbon composition +11.6 to +28% and ceramic composition +15.8 to +17.6% at −190°C (1 kHz). Metal oxide is also identified as a high-drift class (>10% possible); not individually tabulated. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -1001,12 +1056,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -1020,12 +1080,13 @@
     "functional": true,
     "functionalStatus": "pass",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 2, Figs. 1–2. An AVX 0.01 µF NP0 sample shows little change in capacitance between room temperature and LN₂ over the plotted frequency sweep. Polystyrene, polyester and polycarbonate retain capacitance well in the 4–300 K survey; exact part qualification is not established.",
+    "notes": "External literature only — Song et al. (2018), p. 2, Figs. 1–2. An AVX 0.01 µF NP0 sample shows little change in capacitance between room temperature and LN₂ over the plotted frequency sweep. Polystyrene, polyester and polycarbonate retain capacitance well in the 4–300 K survey; exact part qualification is not established. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -1035,12 +1096,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -1054,12 +1120,13 @@
     "functional": false,
     "functionalStatus": "mixed",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 2, Fig. 1. High-k ceramics exhibit major capacitance change with cooling; the X7R sample in Fig. 1 approaches zero at low temperature. Wet tantalum electrolyte freeze-out can reduce capacitance nearly to zero. Not a universal rating for every part.",
+    "notes": "External literature only — Song et al. (2018), p. 2, Fig. 1. High-k ceramics exhibit major capacitance change with cooling; the X7R sample in Fig. 1 approaches zero at low temperature. Wet tantalum electrolyte freeze-out can reduce capacitance nearly to zero. Not a universal rating for every part. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -1069,12 +1136,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -1088,12 +1160,13 @@
     "functional": false,
     "functionalStatus": "mixed",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), pp. 2–3, 9, Fig. 3. MnO₂ solid tantalum roll-off frequency changes from ~10–30 kHz at room temperature to ~1 kHz at 77 K and ~0.1 kHz at 15 K. Polymer tantalum generally retains most capacitance to 100 kHz or higher down to −194°C (~79 K). Surge breakdown voltage for tantalum can decrease ~40% at 77 K; check reliability.",
+    "notes": "External literature only — Song et al. (2018), pp. 2–3, 9, Fig. 3. MnO₂ solid tantalum roll-off frequency changes from ~10–30 kHz at room temperature to ~1 kHz at 77 K and ~0.1 kHz at 15 K. Polymer tantalum generally retains most capacitance to 100 kHz or higher down to −194°C (~79 K). Surge breakdown voltage for tantalum can decrease ~40% at 77 K; check reliability. Updated passive summary includes Homulle (2019), Table 2.1 and Fig. 2.3: 23 specific capacitor models and two resistor models with measured 300 K/4 K results, retained in the document rather than separate catalog entries. Exact 77 K values are not inferred.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "Passive_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -1103,12 +1176,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Table 2.1 and Fig. 2.3 — passive components",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Passive components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Table 2.1 and Fig. 2.3 — passive components"
     ]
   },
   {
@@ -1564,7 +1642,7 @@
     "functional": false,
     "functionalStatus": "unknown",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable; core current dropped 66% at −150°C; onboard flash failed at −130°C.",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable; core current dropped 66% at −150°C; onboard flash failed at −130°C. The audit uses XC5VLX30; the survey prints XCV5VLX30. Verify the exact FPGA ordering identifier against the primary experiment before reuse.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
@@ -2176,12 +2254,13 @@
     "functional": false,
     "functionalStatus": "mixed",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 plots output voltage versus temperature for buck converters. Curves differ in onset of regulation loss or abnormal output; consult the labeled figure and original study before selection.",
+    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 plots output voltage versus temperature for buck converters. Curves differ in onset of regulation loss or abnormal output; consult the labeled figure and original study before selection. Homulle (2019), Fig. 3.1 and §3.1 provide primary evidence; see the individual catalog records for the plotted regulator results and ISL80031 exception.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "COTS_Active_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -2191,17 +2270,22 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Active components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
     ]
   },
   {
     "id": 79,
-    "part": "ADP165CB; ADP165CP; ADP165UU; ISL80510; MIC38150; MIC69303; TPS7A4700; TPS7A8101",
+    "part": "ADP165CB; ADP165CP; ADP165UJ; ISL80510; MIC38150; MIC69303; TPS7A4700; TPS7A8101",
     "type": "Low-dropout regulators",
     "maker": "Multiple",
     "projects": "Cryogenic literature survey (external)",
@@ -2210,12 +2294,13 @@
     "functional": false,
     "functionalStatus": "mixed",
     "characterized": "partial",
-    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 reports different drift and shutoff behavior across these integrated LDOs. TPS7A7002 has a separate catalog record. No blanket functional claim for these parts.",
+    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 reports different drift and shutoff behavior across these integrated LDOs. TPS7A7002 has a separate catalog record. No blanket functional claim for these parts. Homulle (2019), Fig. 3.1 and §3.1 provide primary evidence; see the individual catalog records for the plotted regulator results and ISL80031 exception. The primary thesis figure reads ADP165UJ; the Song figure was previously transcribed as ADP165UU. Treat the latter as a source-label ambiguity, not an additional verified part.",
     "externalEvidenceOnly": true,
     "datasheets": [],
     "reports": [
       "COTS_Active_Components_Cryogenic_Literature_Summary.pdf",
-      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf"
+      "Song_2018_COTS_Electronics_Extreme_Cold_Environments.pdf",
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
     ],
     "papers": [
       {
@@ -2225,12 +2310,17 @@
       {
         "label": "IEEE publication (DOI)",
         "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      },
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
       }
     ],
     "catalogSource": false,
     "reportLabels": [
       "Active components: literature summary PDF",
-      "Song et al. (2018): original paper PDF"
+      "Song et al. (2018): original paper PDF",
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
     ]
   },
   {
@@ -2420,5 +2510,1511 @@
       "In-house room/LN₂ characterization"
     ],
     "catalogSource": false
+  },
+  {
+    "id": 86,
+    "part": "AD5061",
+    "type": "16-bit single-channel voltage-output DAC",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic parts inventory",
+    "room": "Functional and characterized at ~295 K (static/DC)",
+    "ln2": "Functional and characterized at 77 K (static/DC; see limitations)",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "In-house report: one DUT AD5061-01 (test ID; ordering suffix not established), 5 V supply, external ~2.5 V reference, SPI via ATtiny3217. Quick full-scale 2.510955 V at room, 2.510734 V at LN₂; endpoint slopes 38.30537 and 38.30518 µV/code. Full-range 16-bit monotonicity was not demonstrated at either temperature. Room upward decimation strictly monotonic at 11 bits; LN₂ aligned 13-bit step-8 upward scan had no reversals; direct 12-bit downward sweep had zero reversals, upward five transient reversals. Cold midscale 6.057 h record: 34.15 µV RMS and 244.52 µV peak-to-peak (13.33 noise-free bits, including system drift; not ENOB). Gain drift −274.69 ppm after 93.10 min, maximum absolute 406.62 ppm. Raw upward-sweep maximum absolute endpoint INL 169.5 LSB room and 21.88 LSB cold; DNL −90.97/+100.69 and −22/+21.31 LSB, respectively. These data characterize the tested setup, not full datasheet qualification or dynamic performance.",
+    "externalEvidenceOnly": false,
+    "catalogSource": false,
+    "datasheets": [
+      {
+        "label": "Analog Devices AD5061 datasheet",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ad5061.pdf"
+      }
+    ],
+    "reports": [
+      "AD5061_Cryogenic_Characterization_Report.pdf"
+    ],
+    "reportLabels": [
+      "In-house room/LN₂ characterization"
+    ],
+    "papers": []
+  },
+  {
+    "id": 87,
+    "part": "BSH105",
+    "type": "N-channel MOSFET",
+    "maker": "Nexperia (NXP predecessor)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.8 → 1.2 V; drain-source turn-on threshold 0 → 1 V; RDS 2 → 0.2 Ω; subthreshold swing 107 → 53 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "part": "BSS806",
+    "type": "N-channel MOSFET",
+    "maker": "Infineon",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.8 → 1.2 V; drain-source turn-on threshold 0 → 0.3 V; RDS 1.6 → 1 Ω; subthreshold swing 101 → 34 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "part": "FDN337",
+    "type": "N-channel MOSFET",
+    "maker": "onsemi (Fairchild)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.8 → 1.2 V; drain-source turn-on threshold 0 → 1.4 V; RDS 1.7 → 0.1 Ω; subthreshold swing 103 → 37 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "part": "IRLML2402",
+    "type": "N-channel MOSFET",
+    "maker": "Infineon (International Rectifier)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 1.2 → 1.7 V; drain-source turn-on threshold 0 → 0.4 V; RDS 3.2 → 18.2 Ω; subthreshold swing 122 → 58 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table. On-resistance increases at 4 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "part": "IRLML6344",
+    "type": "N-channel MOSFET",
+    "maker": "Infineon (International Rectifier)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 1 → 1.5 V; drain-source turn-on threshold 0 → 0.2 V; RDS 1.6 → 1.8 Ω; subthreshold swing 121 → 38 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table. On-resistance increases at 4 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "part": "PMV40",
+    "type": "N-channel MOSFET",
+    "maker": "Nexperia (NXP predecessor)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.7 → 1.4 V; drain-source turn-on threshold 0 → 0.3 V; RDS 1.6 → 1 Ω; subthreshold swing 116 → 34 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "part": "SI2312",
+    "type": "N-channel MOSFET",
+    "maker": "Manufacturer not individually identified in thesis",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.6 → 1.1 V; drain-source turn-on threshold 0 → 0.3 V; RDS 1.5 → 0.8 Ω; subthreshold swing 102 → 23 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "part": "SI2336",
+    "type": "N-channel MOSFET",
+    "maker": "Manufacturer not individually identified in thesis",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.6 → 1 V; drain-source turn-on threshold 0 → 0.4 V; RDS 1.5 → 0.8 Ω; subthreshold swing 101 → 31 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "part": "SI2374",
+    "type": "N-channel MOSFET",
+    "maker": "Manufacturer not individually identified in thesis",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.6 → 1.1 V; drain-source turn-on threshold 0 → 0.2 V; RDS 1.5 → 1 Ω; subthreshold swing 102 → 22 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "part": "TSM2312",
+    "type": "N-channel MOSFET",
+    "maker": "Taiwan Semiconductor",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 0.7 → 1.3 V; drain-source turn-on threshold 0 → 0.7 V; RDS 1.6 → 0.2 Ω; subthreshold swing 110 → 33 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "part": "ZXMN2A01",
+    "type": "N-channel MOSFET",
+    "maker": "Diodes Incorporated",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; measured at 300 K",
+    "ln2": "Conduction characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle (2019), Table 2.2: SOT-23 NMOS measured at 300 K → 4 K. Gate threshold 1 → 1.5 V; drain-source turn-on threshold 0 → 0.4 V; RDS 2.3 → 4.3 Ω; subthreshold swing 120 → 29 mV/dec. Conduction demonstrated at 4 K under the test conditions; higher threshold and self-heating must be considered. No full standalone qualification or isolated 77 K parameter table. On-resistance increases at 4 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 2.2 — MOSFET measurements"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 2.2 — MOSFET measurements",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "part": "S53305-50.000-X",
+    "type": "Quartz oscillator",
+    "maker": "AKER",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; 300 K measured",
+    "ln2": "Functional and characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Tables 4.1–4.2, 300 K → 4 K: frequency 49.999 → 49.940 MHz; integrated jitter 0.52 → 14.06 ps; power 18.3 → 20.6 mW; carrier amplitude 515 → 351 mV. Phase noise at 100 Hz, 10 kHz, 1 MHz offsets: -114 → -89, -136 → -107, -147 → -117 dBc/Hz. Operated after thermal cycling; performance is temperature-dependent.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Tables 4.1–4.2 — oscillators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — Tables 4.1–4.2 — oscillators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "part": "SG5032CAN",
+    "type": "Quartz oscillator",
+    "maker": "Epson",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; 300 K measured",
+    "ln2": "Functional and characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Tables 4.1–4.2, 300 K → 4 K: frequency 50.000 → 49.944 MHz; integrated jitter 0.32 → 2.52 ps; power 14.5 → 15.4 mW; carrier amplitude 591 → 617 mV. Phase noise at 100 Hz, 10 kHz, 1 MHz offsets: -119 → -82, -142 → -133, -153 → -146 dBc/Hz. Operated after thermal cycling; performance is temperature-dependent.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Tables 4.1–4.2 — oscillators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — Tables 4.1–4.2 — oscillators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "part": "QX533A50.00000B15M",
+    "type": "Quartz oscillator",
+    "maker": "Quantek (Qantek in audit)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; 300 K measured",
+    "ln2": "Functional and characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Tables 4.1–4.2, 300 K → 4 K: frequency 49.999 → 49.948 MHz; integrated jitter 0.32 → 0.91 ps; power 11 → 13.8 mW; carrier amplitude 527 → 562 mV. Phase noise at 100 Hz, 10 kHz, 1 MHz offsets: -113 → -90, -140 → -140, -152 → -147 dBc/Hz. Operated after thermal cycling; performance is temperature-dependent. Table 4.2 abbreviates the ordering string QX533A50.0B15M.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Tables 4.1–4.2 — oscillators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — Tables 4.1–4.2 — oscillators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "part": "LFSPXO009438",
+    "type": "Quartz oscillator",
+    "maker": "IQD",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; 300 K measured",
+    "ln2": "Functional and characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Tables 4.1–4.2, 300 K → 4 K: frequency 99.998 → 99.882 MHz; integrated jitter 0.24 → 2.25 ps; power 28 → 24 mW; carrier amplitude 617 → 638 mV. Phase noise at 100 Hz, 10 kHz, 1 MHz offsets: -110 → -81, -136 → -113, -146 → -135 dBc/Hz. Operated after thermal cycling; performance is temperature-dependent.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Tables 4.1–4.2 — oscillators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — Tables 4.1–4.2 — oscillators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "part": "7W-100.000MBB-T",
+    "type": "Quartz oscillator",
+    "maker": "TXC",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; 300 K measured",
+    "ln2": "Functional and characterized down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Tables 4.1–4.2, 300 K → 4 K: frequency 99.999 → 99.884 MHz; integrated jitter 0.35 → 0.62 ps; power 22.5 → 21.3 mW; carrier amplitude 620 → 524 mV. Phase noise at 100 Hz, 10 kHz, 1 MHz offsets: -104 → -99, -131 → -122, -143 → -142 dBc/Hz. Operated after thermal cycling; performance is temperature-dependent.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Tables 4.1–4.2 — oscillators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — Tables 4.1–4.2 — oscillators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "part": "ASFLMPC-50.000MHZ-LR-T",
+    "type": "MEMS oscillator",
+    "maker": "Abracon",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally measured",
+    "ln2": "Conditional or unstable during cooling/cycling",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "First cooldown: frequency falls ~3 MHz at 75–150 K, recovers near 25 K to 50.1 MHz. Power 85.3 → 142 mW at 3.3 V; jitter ~5 → 10 ps. After 10–20 cycles, low-temperature operation fails and startup voltage rises. Do not treat a recovered low-temperature output as dependable operation at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — §4 — oscillator cycling and failure"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — §4 — oscillator cycling and failure",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "part": "501JCA100M000CAG",
+    "type": "MEMS oscillator",
+    "maker": "Silicon Labs",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally measured",
+    "ln2": "Conditional or unstable during cooling/cycling",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "Fails near 150 K on cooling, recovers around 25 K. Power 37.3 → 33.6 mW at 3.3 V; jitter ~5 ps; usable supply range narrows after cycles. Do not treat a recovered low-temperature output as dependable operation at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — §4 — oscillator cycling and failure"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — §4 — oscillator cycling and failure",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "part": "FXO-HC536R-100",
+    "type": "Quartz oscillator",
+    "maker": "Fox Electronics",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally measured",
+    "ln2": "Conditional or unstable during cooling/cycling",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "After cycling, unstable operation with higher supply voltage required; frequency deviation ~3 MHz at 5 V relative to 100 MHz room value. Do not treat a recovered low-temperature output as dependable operation at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — §4 — oscillator cycling and failure"
+    ],
+    "papers": [
+      {
+        "label": "Homulle et al. — cryogenic oscillator characterization (2018)",
+        "url": "https://doi.org/10.1109/FCS.2018.8597484"
+      },
+      {
+        "label": "Homulle (2019) — §4 — oscillator cycling and failure",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "part": "ISL80030",
+    "type": "Buck regulator",
+    "maker": "Intersil / Renesas",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "part": "ISL80031",
+    "type": "Buck regulator",
+    "maker": "Intersil / Renesas",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; nominal output",
+    "ln2": "Conditional regulation down to ~60 K",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "Homulle §3.1 reports ISL80031 as stable to roughly 60 K, with greater output variation and <4 mW consumption. It is not plotted in Fig. 3.1; strict 2.5% regulation at 77 K is not established.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — §3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — §3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "part": "ISL85415",
+    "type": "Buck regulator",
+    "maker": "Intersil / Renesas",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "part": "MIC23150",
+    "type": "Buck regulator",
+    "maker": "Microchip (Micrel)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "part": "MCP16301",
+    "type": "Buck regulator",
+    "maker": "Microchip",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "part": "AST1S31HF",
+    "type": "Buck regulator",
+    "maker": "STMicroelectronics",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "part": "TPS54614",
+    "type": "Buck regulator",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "part": "ADP165CB",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "part": "ADP165CP",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "part": "ADP165UJ",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown. Thesis figure identifies ADP165UJ; Song survey labels ADP165UU. The ordering suffixes are not assumed equivalent.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "part": "ISL80510",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Intersil / Renesas",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "part": "MIC38150",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Microchip (Micrel)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "part": "MIC69303",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Microchip (Micrel)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "part": "TPS7A4700",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "part": "TPS7A8101",
+    "type": "Low-dropout regulator (integrated)",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; output reference",
+    "ln2": "Does not meet reported regulation criterion near LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Homulle Fig. 3.1 and §3.1: output voltage monitored on cooling with a 100 Ω load; plotted devices fail the 2.5% output-variation criterion below about 90 K. Exact individual failure temperature is not tabulated; failure to regulate is not necessarily complete shutdown.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Fig. 3.1 — integrated regulators"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Fig. 3.1 — integrated regulators",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "part": "AD8601",
+    "type": "Operational amplifier",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in tested discrete LDO",
+    "ln2": "Functional in tested LDO down to 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0099 → 1.0096 V, PDD 2.37 → 0.66 mW, load regulation 0.11 → 3.53 mV/A; noise at 1 kHz 65 → 1143, 10 kHz 56 → 1375 nV/Hz (units as printed); PSRR at 1 kHz 65.4 → 53.4 dB, 100 kHz 45.7 → 4 dB. In-circuit operation only, not standalone op-amp qualification.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 3.2 — discrete LDO error amplifiers"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — discrete LDO error amplifiers",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "part": "MCP6001",
+    "type": "Operational amplifier",
+    "maker": "Microchip",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in tested discrete LDO",
+    "ln2": "Conditional in tested LDO at 4 K; load regulation degrades",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0129 → 1.0137 V, PDD 0.41 → 5.78 mW, load regulation 0.3 → 81 mV/A; noise at 1 kHz 69 → 1855, 10 kHz 138 → 1023 nV/Hz (units as printed); PSRR at 1 kHz 59.5 → 27.1 dB, 100 kHz 45.7 → 25.9 dB. In-circuit operation only, not standalone op-amp qualification. Load regulation degrades markedly.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 3.2 — discrete LDO error amplifiers"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — discrete LDO error amplifiers",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "part": "MCP6291",
+    "type": "Operational amplifier",
+    "maker": "Microchip",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in tested discrete LDO",
+    "ln2": "Conditional in tested LDO at 4 K; power rises sharply",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "Homulle Table 3.2: error amplifier in a discrete TSM2314 LDO, VIN 1.5 V, VREF 0.6 V, VDD 3.3 V, 100 Ω load; 300 K → 4 K: output 1.0097 → 1.0086 V, PDD 3.09 → 39.2 mW, load regulation 1.47 → 0.25 mV/A; noise at 1 kHz 44 → 852, 10 kHz 34 → 71 nV/Hz (units as printed); PSRR at 1 kHz 38.2 → 69.2 dB, 100 kHz 23.9 → 56.9 dB. In-circuit operation only, not standalone op-amp qualification. Power consumption rises markedly.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [
+      "Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf"
+    ],
+    "reportLabels": [
+      "Homulle (2019) thesis — Table 3.2 — discrete LDO error amplifiers"
+    ],
+    "papers": [
+      {
+        "label": "Homulle (2019) — Table 3.2 — discrete LDO error amplifiers",
+        "url": "https://doi.org/10.4233/uuid:e833f394-c8b1-46e2-86b8-da0c71559538"
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "part": "74HC4094 / CD74HC4094",
+    "type": "8-stage CMOS shift-and-store register",
+    "maker": "Texas Instruments (family; exact suffix unreported)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; digital address control",
+    "ln2": "Functional at ≤80 mK in published multiplexer",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Two cascaded shift registers controlled analog switch selection. Reported 100% successful selection in >1000 random addresses at ≤80 mK, 4.4 MHz clock, 1 kHz strobe; 8 kHz strobe warmed stage to ~130 mK. Millikelvin operation demonstrated, not a separate 77 K parameter sweep.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [
+      {
+        "label": "TI family product page",
+        "url": "https://www.ti.com/product/CD74HC4094"
+      }
+    ],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Paquelet Wuetz et al. (2020) — published paper",
+        "url": "https://www.nature.com/articles/s41534-020-0274-4"
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "part": "MAX4619",
+    "type": "Triple SPDT CMOS analog switch",
+    "maker": "Analog Devices (Maxim Integrated)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in switching system",
+    "ln2": "Functional and characterized at ≤80 mK",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Published sub-kelvin multiplexer: on-resistance ~28 Ω and leakage ≤1 fA at ≤80 mK. Specific circuit, signals and temperatures; not a separate 77 K datasheet sweep.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [
+      {
+        "label": "Analog Devices product page",
+        "url": "https://www.analog.com/en/products/max4619.html"
+      }
+    ],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Paquelet Wuetz et al. (2020) — published paper",
+        "url": "https://www.nature.com/articles/s41534-020-0274-4"
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "part": "74AC02N",
+    "type": "Quad 2-input NOR gate",
+    "maker": "Motorola / onsemi / Fairchild variants reported; see source",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in address-driver circuits",
+    "ln2": "Functional in published 4.2 K address-driver tests",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Buchanan et al. (2012) evaluated commercial CMOS logic in cryogenic address-driver circuits at 4.2 K. The paper reports interchangeable vendor variants; no independent 77 K sweep or full per-part specification qualification is claimed.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Buchanan et al. (2012) — NASA technical record",
+        "url": "https://ntrs.nasa.gov/citations/20120013044"
+      },
+      {
+        "label": "Buchanan et al. (2012) — Cryogenics DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2012.06.017"
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "part": "74AC08",
+    "type": "Quad 2-input AND gate",
+    "maker": "Motorola / onsemi / Fairchild variants reported; see source",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in address-driver circuits",
+    "ln2": "Functional in published 4.2 K address-driver tests",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Buchanan et al. (2012) evaluated commercial CMOS logic in cryogenic address-driver circuits at 4.2 K. The paper reports interchangeable vendor variants; no independent 77 K sweep or full per-part specification qualification is claimed.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Buchanan et al. (2012) — NASA technical record",
+        "url": "https://ntrs.nasa.gov/citations/20120013044"
+      },
+      {
+        "label": "Buchanan et al. (2012) — Cryogenics DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2012.06.017"
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "part": "MC74AC138N",
+    "type": "3-to-8 decoder",
+    "maker": "Motorola / onsemi / Fairchild variants reported; see source",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in address-driver circuits",
+    "ln2": "Functional in published 4.2 K address-driver tests",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Buchanan et al. (2012) evaluated commercial CMOS logic in cryogenic address-driver circuits at 4.2 K. The paper reports interchangeable vendor variants; no independent 77 K sweep or full per-part specification qualification is claimed.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Buchanan et al. (2012) — NASA technical record",
+        "url": "https://ntrs.nasa.gov/citations/20120013044"
+      },
+      {
+        "label": "Buchanan et al. (2012) — Cryogenics DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2012.06.017"
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "part": "74HC174N",
+    "type": "Hex D-type flip-flop",
+    "maker": "Motorola / onsemi / Fairchild variants reported; see source",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional in address-driver circuits",
+    "ln2": "Functional in published 4.2 K address-driver tests",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Buchanan et al. (2012) evaluated commercial CMOS logic in cryogenic address-driver circuits at 4.2 K. The paper reports interchangeable vendor variants; no independent 77 K sweep or full per-part specification qualification is claimed.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Buchanan et al. (2012) — NASA technical record",
+        "url": "https://ntrs.nasa.gov/citations/20120013044"
+      },
+      {
+        "label": "Buchanan et al. (2012) — Cryogenics DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2012.06.017"
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "part": "THS4304",
+    "type": "Wideband / RF amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional and characterized at 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Five samples at 4 K; power 92 → 73.5 mW, minimum noise figure 12.8 dB at 300 MHz, maximum gain 17 dB. Badenhorst thesis, Chapter 4; results apply to tested samples and bias.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "part": "HMC460",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Hittite)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional and characterized at 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "Three samples at 4 K: 292 mW, gain 17.4 dB and noise figure 1.74 dB at 200 MHz. Badenhorst thesis, Chapter 4; results apply to tested samples and bias.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "part": "HMC548",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Hittite)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; externally characterized",
+    "ln2": "Functional and characterized at 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "One sample at 4 K, peak gain 20 dB, up to 4 dB gain reduction versus room temperature; evaluated 900–3000 MHz. Badenhorst thesis, Chapter 4; results apply to tested samples and bias.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "part": "MAX4304",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Maxim)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 90 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth DC–540 MHz, reported failure at 90 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "part": "MAX4305",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Maxim)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 85 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth DC–340 MHz, reported failure at 85 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "part": "MAX2659",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Maxim)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 70 K; exact 77 K behavior not isolated",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth 1250–2250 MHz, reported failure at 70 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "part": "MAX2644",
+    "type": "Wideband / RF amplifier",
+    "maker": "Analog Devices (Maxim)",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 80 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth 2400–2500 MHz, reported failure at 80 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "part": "THS4503",
+    "type": "Wideband / RF amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 90 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth DC–300 MHz, reported failure at 90 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "part": "THS3201",
+    "type": "Wideband / RF amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 95 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth DC–500 MHz, reported failure at 95 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "part": "THS3062",
+    "type": "Wideband / RF amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature (external)",
+    "room": "Functional; screened at room temperature",
+    "ln2": "Reported failure at 109 K (above LN₂)",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "Badenhorst thesis Table 4-I: one sample, listed bandwidth DC–100 MHz, reported failure at 109 K. Threshold refers to the thesis screening setup; no full characterization at 77 K.",
+    "externalEvidenceOnly": true,
+    "catalogSource": false,
+    "datasheets": [],
+    "reports": [],
+    "reportLabels": [],
+    "papers": [
+      {
+        "label": "Badenhorst (2008) — original amplifier thesis, Chapter 4",
+        "url": "https://ridl.cfd.rit.edu/products/cryogenic%20electronics/Badenhorst.pdf"
+      }
+    ]
   }
 ]
