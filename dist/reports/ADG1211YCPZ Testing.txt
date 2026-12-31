@@ -1,0 +1,19 @@
+Room Temperature:
+
+On Resistance: 300 ohms (300K)
+Supply: 5V
+V Logic: 3.3V
+
+Logic 0: ON
+Logic 1: OFF
+
+LN2 Temperature:
+
+On Resistance: 140 ohms (77K)
+Supply: 5V
+V Logic: 3.3V
+
+Logic 0: ON
+Logic 1: OFF
+
+Switch is Functional at LN2, initially when cooled resistance could be dynamic, resistance becomes static after 5-15 seconds
