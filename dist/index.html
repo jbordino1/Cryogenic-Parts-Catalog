@@ -38,13 +38,13 @@ footer{max-width:1220px;margin:28px auto 0;padding:18px 22px 30px;border-top:1px
 <body>
 <header><div class="eyebrow">Engineering reference · cryogenic qualification</div><h1>LN₂ Cryogenic Parts Inventory</h1><p>A searchable record of parts used in cryogenic projects, with manufacturer references, in-house test evidence, and clear separation between functional checks and characterization.</p></header>
 <main>
-<div class="notice"><strong>Evidence note:</strong> LN₂ results apply to the stated device, board, wiring, and test conditions. “Functional” means the catalog reports operation; it does not imply full datasheet-level qualification. External literature is labeled separately from BNL testing.</div>
+<div class="notice"><strong>Evidence note:</strong> Results apply to the stated temperature, device, board, wiring, and test conditions. Some literature tests stop above LN₂ (77 K); those are not counted as demonstrated LN₂ operation. “Functional” means the catalog reports operation; it does not imply full datasheet-level qualification. External literature is labeled separately from BNL testing.</div>
 <section class="stats" aria-label="Inventory summary">
-<div class="stat"><strong id="total">—</strong><span>catalog entries</span></div><div class="stat"><strong id="functional">—</strong><span>reported functional at LN₂</span></div><div class="stat"><strong id="characterized">—</strong><span>fully characterized at LN₂</span></div><div class="stat"><strong id="reports">10</strong><span>available test reports</span></div>
+<div class="stat"><strong id="total">—</strong><span>catalog entries</span></div><div class="stat"><strong id="functional">—</strong><span>reported functional at LN₂</span></div><div class="stat"><strong id="characterized">—</strong><span>fully characterized at LN₂</span></div><div class="stat"><strong id="reports">—</strong><span>in-house test documents</span></div>
 </section>
 <section class="filters" aria-label="Inventory filters">
 <input id="search" type="search" placeholder="Search part, type, maker, project, note…" aria-label="Search parts">
-<select id="status" aria-label="Filter by LN2 status"><option value="all">All LN₂ statuses</option><option value="functional">Functional at LN₂</option><option value="characterized">Fully characterized</option><option value="partial">Partial characterization</option><option value="external">External evidence only</option><option value="failed">Failed at LN₂</option><option value="unknown">Status not established</option></select>
+<select id="status" aria-label="Filter by LN2 status"><option value="all">All LN₂ statuses</option><option value="functional">Functional at LN₂</option><option value="characterized">Fully characterized</option><option value="partial">Partial characterization</option><option value="external">External evidence only</option><option value="failed">Failed at LN₂</option><option value="mixed">Mixed / conditional results</option><option value="unknown">Status not established</option></select>
 <select id="type" aria-label="Filter by part type"><option value="all">All part types</option></select>
 <select id="project" aria-label="Filter by project"><option value="all">All projects</option></select>
 </section>
@@ -63,20 +63,25 @@ footer{max-width:1220px;margin:28px auto 0;padding:18px 22px 30px;border-top:1px
 <li><a href="reports/BZX84-C5V1_Characterization_Room_LN2.pdf">BZX84-C5V1,215 Zener diode — room-temperature and LN₂ characterization</a></li>
 <li><a href="reports/Cyclone_IV_GX_Room_LN2_Characterization.pdf">Cyclone IV GX EP4CGX22 FPGA — initial room-temperature and LN₂ tests</a></li>
 <li><a href="reports/Homulle_2019_Cryogenic_Electronics_Quantum_Processors.pdf">Homulle (2019) PhD thesis — cryogenic LDO, MOSFET, and FPGA characterization</a></li>
+<li><a href="reports/ADG1211YCPZ%20Testing.txt">ADG1211YCPZ — room and LN₂ switch test notes</a></li>
+<li><a href="reports/ISO7420FEDR_LN2_Characterization.pdf">ISO7420FEDR — room and LN₂ channel A characterization</a></li>
 <li><a href="reports/Catalog%20of%20Cryogenic%20Parts.pdf">Original cryogenic parts catalog</a></li></ul></section>
+<section class="resource"><h2>External references</h2><ul><li><a href="https://ntrs.nasa.gov/citations/20210008083" target="_blank" rel="noopener">Song et al. (2018) — Evaluation of Commercial-Off-The-Shelf (COTS) Electronics for Extreme Cold Environments (NASA/JPL public document page)</a> · <a href="https://doi.org/10.1109/AERO.2018.8396695" target="_blank" rel="noopener">IEEE publication</a> — passive components, diodes, transistors, FPGAs, amplifiers, regulators, ADCs and memory. A literature survey, not BNL testing or blanket cryogenic qualification.</li></ul></section>
 <section class="resource"><h2>ATtiny13A external literature</h2><p>The publication below reports independent ATtiny13A experiments down to liquid-nitrogen temperature, including oscillator behavior and in-situ SPI programming. It is retained as external literature alongside the in-house ATtiny-family characterization in the part record above; the paper results are distinct from the BNL measurements.</p><ul><li><a href="https://www.researchgate.net/publication/282648832_Behaviour_of_ATtiny_microprocessors_at_low_temperatures" target="_blank" rel="noopener">Michalak, “Behaviour of ATtiny microprocessors at low temperatures” (ICEC23–ICMC2010)</a></li><li><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny13A-Data-Sheet-DS40002307A.pdf" target="_blank" rel="noopener">Microchip ATtiny13A manufacturer datasheet</a></li></ul></section>
 </main>
-<footer>Inventory basis: uploaded “Catalog of Cryogenic Parts” and the ten accompanying test reports, plus linked external references. Manufacturer links are linked to original vendor documents where a verified URL is available; blank datasheet entries should be completed with the exact manufacturer part suffix before procurement or design reuse. Last updated 11 December 2026.</footer>
+<footer>Inventory basis: original cryogenic parts catalog, in-house test documents and linked external literature. Manufacturer links are linked to original vendor documents where a verified URL is available; blank datasheet entries should be completed with the exact manufacturer part suffix before procurement or design reuse. Last updated 31 December 2026.</footer>
 <script>
 const grid=document.getElementById("grid"), q=document.getElementById("search"), statusSel=document.getElementById("status"), typeSel=document.getElementById("type"), projectSel=document.getElementById("project");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reportHref=name=>"reports/"+encodeURIComponent(name);
+const resultStatus=p=>p.functionalStatus || (p.id===17?'fail':p.functional?'pass':'unknown');
 function badges(p){
- let out=[];
- if(p.externalEvidenceOnly){out.push('<span class="pill external">External LN₂ evidence</span><span class="pill">Not BNL-tested</span>')}
- else if(p.functionalStatus==="fail"||p.id===17){out.push('<span class="pill fail">Failed at LN₂</span>')}
- else if(p.id===25){out.push('<span class="pill partial">Status not established per part</span>')}
- else if(p.functional){out.push('<span class="pill good">Functional at LN₂</span>')}
+ const st=resultStatus(p),out=[];
+ if(p.externalEvidenceOnly)out.push('<span class="pill external">External evidence · not BNL-tested</span>');
+ if(st==="pass")out.push('<span class="pill good">Functional in stated scope</span>');
+ else if(st==="fail")out.push('<span class="pill fail">Failed / limit above LN₂</span>');
+ else if(st==="mixed")out.push('<span class="pill partial">Mixed / conditional results</span>');
+ else out.push('<span class="pill partial">LN₂ status not established</span>');
  if(p.characterized==="full")out.push('<span class="pill good">Characterized at LN₂</span>');
  else if(p.characterized==="partial")out.push('<span class="pill partial">Partial characterization</span>');
  return out.join("");
@@ -85,7 +90,7 @@ function render(parts){
  const s=q.value.toLowerCase().trim(), st=statusSel.value, ty=typeSel.value, pr=projectSel.value;
  const found=parts.filter(p=>{
   const hay=[p.part,p.type,p.maker,p.projects,p.notes,p.ln2].join(" ").toLowerCase();
-  const statusOk=st==="all"||(st==="functional"&&p.functional)||(st==="characterized"&&p.characterized==="full")||(st==="partial"&&p.characterized==="partial")||(st==="external"&&p.externalEvidenceOnly)||(st==="failed"&&(p.functionalStatus==="fail"||p.id===17))||(st==="unknown"&&p.id===25);
+  const statusOk=st==="all"||(st==="functional"&&resultStatus(p)==="pass")||(st==="characterized"&&p.characterized==="full")||(st==="partial"&&p.characterized==="partial")||(st==="external"&&p.externalEvidenceOnly)||(st==="failed"&&resultStatus(p)==="fail")||(st==="mixed"&&resultStatus(p)==="mixed")||(st==="unknown"&&resultStatus(p)==="unknown");
   return (!s||hay.includes(s))&&statusOk&&(ty==="all"||p.type===ty)&&(pr==="all"||p.projects.split("; ").includes(pr));
  });
  grid.innerHTML=found.map(p=>{
@@ -94,19 +99,20 @@ function render(parts){
   const reports=(p.reports||[]).map((r,i)=>'<a href="'+esc(reportHref(r))+'">'+esc((p.reportLabels||[])[i]||'Test report')+'</a>').join("");
   const paperLinks=(p.papers||[]).map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label||'External paper')+' ↗</a>').join('')||(p.paper?'<a href="'+esc(p.paper)+'" target="_blank" rel="noopener">'+esc(p.paperLabel||'External paper')+' ↗</a>':'');
   const models=(p.models||[]).map(m=>'<a href="'+esc(m.url)+'" download>'+esc(m.label)+'</a>').join('');
-  const failed=p.functionalStatus==='fail'||p.id===17;
-  const functionCheck=p.externalEvidenceOnly?'Literature reports operation; not BNL-tested':(failed?'Not functional in documented LN₂ setup':(p.id===25?'Not established per selected part':'Reported functional at LN₂'));
-  const functionMark=p.externalEvidenceOnly||failed||p.id===25?'☐':'☑';
+  const st=resultStatus(p);
+  const functionCheck=({pass:"Reported functional in stated test scope",fail:"Not functional / reported limit above LN₂",mixed:"Mixed or conditional; see result",unknown:"Not established at 77 K"})[st] + (p.externalEvidenceOnly?" (external literature)":"");
+  const functionMark=st==="pass"?'☑':st==="mixed"?'◩':'☐';
   const charCheck=p.characterized==='full'?'Fully characterized':(p.characterized==='partial'?'Partially characterized':(p.characterized==='external'?'External evidence only':'No detailed characterization listed'));
   const charMark=p.characterized==='full'?'☑':(p.characterized==='partial'?'◩':'☐');
-  return '<article><div class="cardtop"><div><h3>'+esc(p.part)+'</h3><div class="type">'+esc(p.type)+'</div></div></div><div class="pills">'+badges(p)+'</div><dl class="meta"><dt>LN₂ checklist</dt><dd>'+functionMark+' Functional: '+esc(functionCheck)+'<br>'+charMark+' Characterized: '+esc(charCheck)+'</dd><dt>Manufacturer</dt><dd>'+esc(p.maker)+'</dd><dt>Project(s)</dt><dd>'+esc(p.projects)+'</dd><dt>Room status</dt><dd>'+esc(p.room)+'</dd><dt>LN₂ status</dt><dd>'+esc(p.ln2)+'</dd></dl><p class="notes">'+esc(p.notes)+'</p><div class="links">'+datasource+reports+paperLinks+models+'<a href="reports/Catalog%20of%20Cryogenic%20Parts.pdf">Catalog source ↗</a></div></article>';
+  return '<article><div class="cardtop"><div><h3>'+esc(p.part)+'</h3><div class="type">'+esc(p.type)+'</div></div></div><div class="pills">'+badges(p)+'</div><dl class="meta"><dt>Evidence checklist</dt><dd>'+functionMark+' Functional: '+esc(functionCheck)+'<br>'+charMark+' Characterized: '+esc(charCheck)+'</dd><dt>Manufacturer</dt><dd>'+esc(p.maker)+'</dd><dt>Project(s)</dt><dd>'+esc(p.projects)+'</dd><dt>Room status</dt><dd>'+esc(p.room)+'</dd><dt>LN₂ status</dt><dd>'+esc(p.ln2)+'</dd></dl><p class="notes">'+esc(p.notes)+'</p><div class="links">'+datasource+reports+paperLinks+models+(p.catalogSource===false?'':'<a href="reports/Catalog%20of%20Cryogenic%20Parts.pdf">Catalog source ↗</a>')+'</div></article>';
  }).join("");
  document.getElementById("count").textContent=found.length+" of "+parts.length+" entries";
  document.getElementById("empty").style.display=found.length?"none":"block";
 }
 fetch("parts.json").then(r=>r.json()).then(parts=>{
  document.getElementById("total").textContent=parts.length;
- document.getElementById("functional").textContent=parts.filter(p=>p.functional).length;
+ document.getElementById("functional").textContent=parts.filter(p=>resultStatus(p)==="pass").length;
+ document.getElementById("reports").textContent=new Set(parts.filter(p=>!p.externalEvidenceOnly).flatMap(p=>p.reports||[]).filter(r=>r!=="Catalog of Cryogenic Parts.pdf")).size;
  document.getElementById("characterized").textContent=parts.filter(p=>p.characterized==="full").length;
  [...new Set(parts.map(p=>p.type))].sort().forEach(t=>typeSel.add(new Option(t,t)));
  [...new Set(parts.flatMap(p=>p.projects.split("; ")))].sort().forEach(t=>projectSel.add(new Option(t,t)));
@@ -115,3 +121,4 @@ fetch("parts.json").then(r=>r.json()).then(parts=>{
 }).catch(()=>{document.getElementById("count").textContent="Inventory data could not be loaded.";});
 </script>
 </body></html>
+

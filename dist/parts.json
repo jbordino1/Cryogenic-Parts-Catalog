@@ -476,18 +476,31 @@
   },
   {
     "id": 25,
-    "part": "Metal-film resistors; NP0/C0G and X7R capacitors",
+    "part": "Passive components: resistors and capacitors (material families)",
     "type": "Passive components / material families",
     "maker": "Multiple; exact manufacturer and values not specified",
     "projects": "General",
-    "room": "General use",
-    "ln2": "X7R capacitance reportedly derates by about 50%; per-part functional status not established",
+    "room": "External reference measurements at 25°C / 300 K",
+    "ln2": "Mixed by technology: film/wirewound resistors and C0G/NP0 are promising; high-k ceramics and wet electrolytics can lose most capacitance.",
     "functional": false,
     "characterized": "partial",
-    "notes": "Catalog notes approximate 50% X7R capacitance derating. This is not a substitute for the selected capacitor's manufacturer curve or a cryogenic test. Metal-film/NP0/C0G part-specific evidence is not provided.",
+    "notes": "Song et al. (2018) summarizes measured resistance changes at 1 kHz from 25°C to −190°C (~83 K): metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%; carbon composition +11.6 to +28%; ceramic composition +15.8 to +17.6%. The 83 K endpoints are near, not exactly, LN₂. C0G/NP0 capacitance is stable at LN₂; polystyrene, polyester, polycarbonate and selected solid tantalum are promising. X7R/X5R and wet electrolytic types can show severe capacitance loss; the earlier catalog approximate 50% X7R derating is not a universal value. Confirm exact part, frequency, bias and thermal cycling before design reuse.",
     "datasheet": "",
     "reports": [],
-    "datasheets": []
+    "datasheets": [],
+    "functionalStatus": "mixed",
+    "externalEvidenceOnly": true,
+    "papers": [
+      {
+        "label": "Song et al. (2018) — pp. 2–3, §2(1)–(2), Table 1 and Figs. 1–3 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": true
   },
   {
     "id": 26,
@@ -749,7 +762,9 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — Cyclone V results"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "catalogSource": false
   },
   {
     "id": 37,
@@ -761,7 +776,7 @@
     "ln2": "Functional down to 4 K (external test)",
     "functional": true,
     "characterized": "partial",
-    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as Xilinx Artix-7 XC7A100T and reports it fully functional down to 4 K. Its dedicated test PCB was cooled; board-regulator voltages were supplied from room-temperature SMUs. This is characterization of the tested board/design, not a manufacturer temperature rating.",
+    "notes": "External source: Homulle (2019), PhD thesis, “Cryogenic Electronics for the Readout of Quantum Processors,” included in this repository under dist/reports. These are literature results, not BNL measurements. The thesis identifies the tested part as Xilinx Artix-7 XC7A100T and reports it fully functional down to 4 K. Its dedicated test PCB was cooled; board-regulator voltages were supplied from room-temperature SMUs. This is characterization of the tested board/design, not a manufacturer temperature rating. Song et al. (2018) independently summarizes studies reporting a core supply range narrowing from 0.85–1.10 V at room temperature to 0.92–1.02 V at 4 K; another study reported PLL and LVDS limitations. An Artix-7 digital ADC implementation lost roughly 1 ENOB at 15 K. Different boards and test methods explain why results cannot be treated as universal.",
     "datasheet": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-7.html",
     "datasheets": [
       {
@@ -774,7 +789,19 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — Artix-7 results"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Tables 6–7 and p. 8, Fig. 13 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
   },
   {
     "id": 38,
@@ -799,7 +826,9 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — TLV271 LDO results"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "catalogSource": false
   },
   {
     "id": 39,
@@ -824,7 +853,9 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — TSM2314 results"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "catalogSource": false
   },
   {
     "id": 40,
@@ -853,7 +884,9 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — discrete LDO results"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "catalogSource": false
   },
   {
     "id": 41,
@@ -879,6 +912,1204 @@
     ],
     "reportLabels": [
       "Homulle (2019) thesis — TPS7A7002 cryogenic result"
-    ]
+    ],
+    "externalEvidenceOnly": true,
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Fig. 12 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 42,
+    "part": "Metal film; wirewound; thin/thick film; carbon film; power film",
+    "type": "Resistors",
+    "maker": "Multiple (sample manufacturers not specified)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "25°C reference measurements",
+    "ln2": "Measured to −190°C (~83 K), not exact LN₂",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Reported changes at 1 kHz: metal film 0 to +0.3%; wirewound −0.9 to −0.6%; thin film +1.3 to +3.8%; thick film +0.5 to +5.4%; carbon film +5.1 to +5.7%; power film +4.1 to +4.9%. Temperature-related resistance changes were reported as effectively frequency-independent over DC–100 kHz.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 2, Table 1 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 43,
+    "part": "Carbon composition; ceramic composition; metal oxide",
+    "type": "Resistors",
+    "maker": "Multiple (sample manufacturers not specified)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "25°C reference measurements",
+    "ln2": "Large drift near LN₂; exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 2, Table 1. Carbon composition +11.6 to +28% and ceramic composition +15.8 to +17.6% at −190°C (1 kHz). Metal oxide is also identified as a high-drift class (>10% possible); not individually tabulated.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 2, Table 1 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 44,
+    "part": "C0G / NP0 ceramic; polystyrene; polyester; polycarbonate",
+    "type": "Capacitors",
+    "maker": "Multiple; AVX NP0 example",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Measured at room temperature",
+    "ln2": "NP0 sample stable at 77 K; film types retain capacitance in surveyed cold data",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 2, Figs. 1–2. An AVX 0.01 µF NP0 sample shows little change in capacitance between room temperature and LN₂ over the plotted frequency sweep. Polystyrene, polyester and polycarbonate retain capacitance well in the 4–300 K survey; exact part qualification is not established.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 2, Figs. 1–2 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 45,
+    "part": "X7R / X5R; high-k ceramic; wet electrolytic tantalum",
+    "type": "Capacitors",
+    "maker": "Multiple",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Severe capacitance loss at cryogenic temperatures",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 2, Fig. 1. High-k ceramics exhibit major capacitance change with cooling; the X7R sample in Fig. 1 approaches zero at low temperature. Wet tantalum electrolyte freeze-out can reduce capacitance nearly to zero. Not a universal rating for every part.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 2, Fig. 1 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 46,
+    "part": "Solid tantalum (MnO₂ and polymer cathode)",
+    "type": "Capacitors",
+    "maker": "Multiple",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Conditional operation; frequency and ESR matter",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), pp. 2–3, 9, Fig. 3. MnO₂ solid tantalum roll-off frequency changes from ~10–30 kHz at room temperature to ~1 kHz at 77 K and ~0.1 kHz at 15 K. Polymer tantalum generally retains most capacitance to 100 kHz or higher down to −194°C (~79 K). Surge breakdown voltage for tantalum can decrease ~40% at 77 K; check reliability.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — pp. 2–3, 9, Fig. 3 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 47,
+    "part": "High-current, small-signal, Zener, Schottky and SiGe diodes",
+    "type": "Diodes",
+    "maker": "Multiple (exact part numbers not specified)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "25°C I–V reference",
+    "ln2": "I–V characterized to −190°C (~83 K)",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 3, Figs. 4–5. Forward voltage and forward conductance tend to rise as temperature decreases; magnitude depends on process. Silicon diode forward-voltage increase becomes especially steep below ~20–25 K. Application-specific margin required.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 3, Figs. 4–5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 48,
+    "part": "Bulk CMOS and SOI MOSFETs",
+    "type": "Transistors",
+    "maker": "Various CMOS processes",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "300 K reference",
+    "ln2": "MOS transistor functionality demonstrated below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 3, Table 3 and Fig. 6. Bulk CMOS measured at 4 K; SOI transistors demonstrated at 30 mK. Threshold magnitude typically increases; subthreshold slope steepens; leakage decreases. Kinks, hysteresis and freeze-out depend on technology and bias.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 3, Table 3 and Fig. 6 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 49,
+    "part": "HEXFET; MDMesh; CoolMOS",
+    "type": "Power MOSFETs",
+    "maker": "Multiple technology families",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Functional down to 20 K in cited tests",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 4, Fig. 7. On-state resistance improves with cooling, while breakdown voltage decreases; changes differ substantially by technology. Exact part numbers not provided in the survey.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 4, Fig. 7 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 50,
+    "part": "Silicon NPN power BJT / parasitic PNP BJT",
+    "type": "Bipolar transistors",
+    "maker": "Various",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Gain degradation; application-dependent near LN₂",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), pp. 4–5, Figs. 8–9. DC current gain drops substantially as temperature decreases; base resistance increases. Limited usefulness below 77 K in the surveyed technologies.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — pp. 4–5, Figs. 8–9 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 51,
+    "part": "SiGe HBT",
+    "type": "Bipolar transistors",
+    "maker": "Various SiGe technologies",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "300 K reference",
+    "ln2": "Measured gain enhancement down to 18 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 5, Fig. 10 and Table 4. Current gain can increase dramatically on cooling, unlike standard silicon BJTs; degree of improvement is process dependent.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 5, Fig. 10 and Table 4 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 52,
+    "part": "AS54SX32A",
+    "type": "FPGA",
+    "maker": "Microsemi",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional on custom PCB; individual minimum not stated.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 53,
+    "part": "XCVR300",
+    "type": "FPGA",
+    "maker": "Xilinx",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable on custom PCB; large temperature-dependent surge current.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 54,
+    "part": "XC2VP20",
+    "type": "FPGA",
+    "maker": "Xilinx",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable on custom PCB.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 55,
+    "part": "AX500",
+    "type": "FPGA",
+    "maker": "Microsemi",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional on custom PCB; 150 MHz clock varied less than 5%; power reported temperature-independent.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 56,
+    "part": "AGLN250V2",
+    "type": "FPGA",
+    "maker": "Microsemi",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional at −130°C with 10× current drop; Flash Freeze worked with 100× standby-current reduction.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 57,
+    "part": "AGL125",
+    "type": "FPGA",
+    "maker": "Microsemi",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable to −140°C; clock stability issues at −120°C.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 58,
+    "part": "AGL1000",
+    "type": "FPGA",
+    "maker": "Microsemi",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Digital modem worked to −130°C; core power fell 30% at −140°C.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 59,
+    "part": "XC3S250",
+    "type": "FPGA",
+    "maker": "Xilinx",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional; power changed less than 2% down to −150°C on custom PCB.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 60,
+    "part": "XCV5VLX30",
+    "type": "FPGA",
+    "maker": "Xilinx",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature baseline",
+    "ln2": "Study reached −150°C (~123 K); exact 77 K not established",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 5. Functional and reprogrammable; core current dropped 66% at −150°C; onboard flash failed at −130°C.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 5 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 61,
+    "part": "Spartan-3",
+    "type": "FPGA",
+    "maker": "Xilinx (AMD)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature I/O reference",
+    "ln2": "Partial functionality demonstrated at 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 6. Most logic retained; differential output signaling functional at 4 K; PLL not operational in cited study.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 6 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 62,
+    "part": "Spartan-6",
+    "type": "FPGA",
+    "maker": "Xilinx (AMD)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature I/O reference",
+    "ln2": "Partial functionality demonstrated at 4 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 6. Most logic retained at 4 K; PLL failed and LVDS output voltages changed significantly.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 6 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 63,
+    "part": "LM412",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 120 K; above LN₂",
+    "functional": false,
+    "functionalStatus": "fail",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 3 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 64,
+    "part": "OPA277",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 73 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 1 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 65,
+    "part": "OPA727",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 48 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 20 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 66,
+    "part": "TLV2211",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 30 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 0.056 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 67,
+    "part": "LMC6064",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 63 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 0.1 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 68,
+    "part": "LMC6462",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 70 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 0.05 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 69,
+    "part": "LMC7101",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Reported low-temperature limit: 44 K; below LN₂",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, Table 8. Inverting gain-of-10 test; specified GBW 1 MHz. Reported limit defined by output clipping or gain-bandwidth degradation, not a guaranteed operating rating.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, Table 8 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 70,
+    "part": "OP80GP",
+    "type": "Operational amplifier",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Cutoff 90 kHz; gain crossover 230 kHz",
+    "ln2": "Functional at 77 K; cutoff 120 kHz; gain crossover 300 kHz",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Table 9. Filter circuit measurements; temperature dependence differs significantly across CMOS op amps.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Table 9 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 71,
+    "part": "TLC271BCP",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Cutoff 400 kHz; gain crossover 800 kHz",
+    "ln2": "Functional at 77 K; cutoff 600 kHz; gain crossover 1100 kHz",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Table 9. Filter circuit measurements; temperature dependence differs significantly across CMOS op amps.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Table 9 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 72,
+    "part": "LMC662CN",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Cutoff 310 kHz; gain crossover 800 kHz",
+    "ln2": "Functional at 77 K; cutoff 390 kHz; gain crossover 700 kHz",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Table 9. Filter circuit measurements; temperature dependence differs significantly across CMOS op amps.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Table 9 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 73,
+    "part": "LMC6081AIN",
+    "type": "Operational amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Cutoff 400 kHz; gain crossover 600 kHz",
+    "ln2": "Functional at 77 K; cutoff 200 kHz; gain crossover 440 kHz",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Table 9. Filter circuit measurements; temperature dependence differs significantly across CMOS op amps.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Table 9 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 74,
+    "part": "AD8572",
+    "type": "Amplifier",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature comparison",
+    "ln2": "Cryogenic performance compared; exact 77 K status not given",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, §2(5)(ii). CMOS; comparison found larger performance variation than AD627.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, §2(5)(ii) (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 75,
+    "part": "LM6144",
+    "type": "Amplifier",
+    "maker": "Texas Instruments / legacy National Semiconductor",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature comparison",
+    "ln2": "Cryogenic performance compared; exact 77 K status not given",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, §2(5)(ii). Bipolar; gain degradation at cold associated with reduced bipolar current gain.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, §2(5)(ii) (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 76,
+    "part": "AD627",
+    "type": "Amplifier",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature comparison",
+    "ln2": "Cryogenic performance compared; exact 77 K status not given",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 6, §2(5)(ii). BiCMOS instrumentation amplifier; least variation among the three compared devices.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 6, §2(5)(ii) (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 77,
+    "part": "OP181GP",
+    "type": "Operational amplifier",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Functional near LN₂; degraded response",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), pp. 6–7, Fig. 11. Gain and phase measured to −185°C (~88 K); corner frequency/phase degrade and output distortion is reported. Exact 77 K functionality is not established by this plot.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — pp. 6–7, Fig. 11 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 78,
+    "part": "ISL80030; ISL80031; ISL85415; MIC23150; MCP16301; AST1S31HF; TPS54614",
+    "type": "Buck regulators",
+    "maker": "Multiple",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature output reference",
+    "ln2": "Mixed output behavior on cooling; exact per-device status not tabulated",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 plots output voltage versus temperature for buck converters. Curves differ in onset of regulation loss or abnormal output; consult the labeled figure and original study before selection.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Fig. 12 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 79,
+    "part": "ADP165CB; ADP165CP; ADP165UU; ISL80510; MIC38150; MIC69303; TPS7A4700; TPS7A8101",
+    "type": "Low-dropout regulators",
+    "maker": "Multiple",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature output reference",
+    "ln2": "Mixed output behavior on cooling; exact per-device status not tabulated",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Fig. 12. Fig. 12 reports different drift and shutoff behavior across these integrated LDOs. TPS7A7002 has a separate catalog record. No blanket functional claim for these parts.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Fig. 12 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 80,
+    "part": "Astrodyne; Power Trend; Lambda; Power One; CDI; Interpoint; Calex; SynQor; Vicor",
+    "type": "DC/DC converter modules",
+    "maker": "Listed vendors; exact models not specified",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "16 V input, various load tests",
+    "ln2": "Mostly unreliable near LN₂; Power Trend operated to −195°C but lost regulation",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, Table 10. Table 10: decisive (recoverable stop) temperatures °C: Astrodyne −160, Lambda −120, Power One −120, CDI −180, Interpoint −160, Calex −40, SynQor −80, Vicor −120. Power Trend lost regulation at −100°C but still functioned to −195°C. Load-dependent current oscillations were reported on multiple modules.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, Table 10 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 81,
+    "part": "AD6645",
+    "type": "14-bit ADC",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "14-bit nominal resolution",
+    "ln2": "8–9 effective bits at −180°C (~93 K); exact 77 K status unreported",
+    "functional": false,
+    "functionalStatus": "unknown",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 7, §2(5)(iv). Reported loss of about 5–6 bits at −180°C. Survey also mentions an unspecified 12-bit ADC reduced to 10-bit accuracy at −160°C.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 7, §2(5)(iv) (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 82,
+    "part": "SRAM and DRAM",
+    "type": "Memory ICs",
+    "maker": "Multiple (models not specified)",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Functional down to 77 K in cited studies",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 8, §2(6). Access speed improved by 1.5–2× at 77 K; DRAM retention time increased by orders of magnitude at 89 K. Exact models and batch qualification not given.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 8, §2(6) (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 83,
+    "part": "Serial flash memory",
+    "type": "Memory ICs",
+    "maker": "One manufacturer; exact models not specified",
+    "projects": "Cryogenic literature survey (external)",
+    "room": "Room-temperature reference",
+    "ln2": "Mixed batch results at 77 K",
+    "functional": false,
+    "functionalStatus": "mixed",
+    "characterized": "partial",
+    "notes": "External literature only — Song et al. (2018), p. 8, Fig. 14. Across 3,600 samples and six batches, failures mostly occurred during erase/program below 108 K; erase/program times increased 4–6× at −196°C for most samples. Only selected batches/parts retained operation.",
+    "externalEvidenceOnly": true,
+    "datasheets": [],
+    "reports": [],
+    "papers": [
+      {
+        "label": "Song et al. (2018) — p. 8, Fig. 14 (NASA/JPL)",
+        "url": "https://ntrs.nasa.gov/citations/20210008083"
+      },
+      {
+        "label": "IEEE publication (DOI)",
+        "url": "https://doi.org/10.1109/AERO.2018.8396695"
+      }
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 84,
+    "part": "ADG1211YCPZ",
+    "type": "CMOS quad SPST analog switch",
+    "maker": "Analog Devices",
+    "projects": "Cryogenic parts inventory",
+    "room": "Functional; RON = 300 Ω at 300 K",
+    "ln2": "Functional; RON = 140 Ω at 77 K",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "In-house test notes: 5 V supply, 3.3 V logic; logic 0 turns switch ON and logic 1 OFF at both temperatures. On-resistance decreased ~53.3%. During initial cooldown resistance can vary, settling after 5–15 s. Scope includes switching and on-resistance only; channel count tested, leakage, bandwidth, switching time and full signal-range behavior not documented.",
+    "datasheets": [
+      {
+        "label": "Manufacturer documentation",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adg1211_1212_1213.pdf"
+      }
+    ],
+    "reports": [
+      "ADG1211YCPZ Testing.txt"
+    ],
+    "reportLabels": [
+      "In-house test notes"
+    ],
+    "catalogSource": false
+  },
+  {
+    "id": 85,
+    "part": "ISO7420FEDR",
+    "type": "CMOS dual-channel digital isolator (2 forward / 0 reverse)",
+    "maker": "Texas Instruments",
+    "projects": "Cryogenic parts inventory",
+    "room": "Channel A functional; 1–20 MHz sweep",
+    "ln2": "Channel A functional at 77 K; 1–20 MHz sweep",
+    "functional": true,
+    "functionalStatus": "pass",
+    "characterized": "partial",
+    "notes": "In-house test: input supply 3.3 V, output supply 5 V; 0–3.3 V, 50% duty stimulus. At 2, 10 and 20 MHz LN₂ (10× probe), median rise/fall delays 8.11/8.21, 8.11/8.16 and 7.97/8.82 ns. All 1× sweep frequencies reproduced at room and LN₂. Apparent timing not deskewed; no matched room 10× capture. Channel B, cold startup, supply current, isolation/CMTI and below-LN₂ operation untested.",
+    "datasheets": [
+      {
+        "label": "Manufacturer documentation",
+        "url": "https://www.ti.com/product/ISO7420FE/part-details/ISO7420FEDR"
+      }
+    ],
+    "reports": [
+      "ISO7420FEDR_LN2_Characterization.pdf"
+    ],
+    "reportLabels": [
+      "In-house room/LN₂ characterization"
+    ],
+    "catalogSource": false
   }
 ]
